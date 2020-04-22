@@ -6,7 +6,9 @@ Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
 instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
 ## mpich-3.0.1 ou superior
-Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
+Para instalar o mpich, baixe o arquivo utilize o link abaixo.
+* wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz
+
 instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
 ## NetCdf-4.1.3 ou superior

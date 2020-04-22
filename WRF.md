@@ -11,12 +11,12 @@ Para instalar o mpich, baixe o arquivo utilize o link abaixo.
 
 Veja que o mpich3 será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sujestão).
 * No diretório onde está o mpich-3.3.2.tar.gz execute a seguinte sequência de comandos:
-tar xzvf mpich-3.3.2.tar.gz
-cd mpich-3.3.2.tar.gz
-./configure --prefix=/opt/mpich3/intel/3.3.2
-make -j6
-make -j6 install
-cd ..
+  1. tar xzvf mpich-3.3.2.tar.gz
+  2. cd mpich-3.3.2.tar.gz
+  3. ./configure --prefix=/opt/mpich3/intel/3.3.2
+  4. make -j6
+  5. make -j6 install
+  6. cd ..
 
 ## NetCdf-4.1.3 ou superior
 Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX

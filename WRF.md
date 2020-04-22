@@ -33,10 +33,6 @@ Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  
   5. make -j6 install
   6. cd ..
 
-## NetCdf-4.1.3 ou superior
-Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX
-instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
-
 ## jasper-1.900.1
 Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.
 * wget http://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/jasper-1.900.1.tar.gz
@@ -50,16 +46,24 @@ Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/i
    5. make -j6 install
    6. cd ..
 
+## libpng-1.2.50 ou superior
+Para instalar o _**libpng**_, baixe o arquivo utilizando o link abaixo.
+* wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz/download
 
-
-
-## libpng-1.2.50
-Para instalar o libpng-1.2.50, baixe o arquivo em XXXXXX
-instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/intel/1.6.37,  (esse diretório é apenas uma sugestão).
+   1. tar xzvf libpng-1.6.37.tar.gz
+   2. cd libpng-1.6.37
+   3. ./configure --prefix=/usr/local/NETCDF/libpng/intel/1.6.37
+   4. make -j6
+   5. make -j6 install
+   6. cd ..
 
 ## zlib-1.2.7 ou superior
 Para instalar o zlib-1.2.7, baixe o arquivo em XXXXXX
 instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
+## NetCdf-4.1.3 ou superior
+Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 # Baixando os arquivos do WRF
 Baixe os aquivos em...

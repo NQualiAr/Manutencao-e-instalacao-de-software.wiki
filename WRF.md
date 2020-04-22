@@ -21,10 +21,10 @@ instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
 
 ## mpich-3.0.1 ou superior
-Para instalar o mpich, baixe o arquivo utilize o link abaixo.
+Para instalar o _**mpich3**_, baixe o arquivo utilizando o link abaixo.
 * wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz
 
-Veja que o mpich3 será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sugestão).
+Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sugestão).
 * No diretório onde está o mpich-3.3.2.tar.gz execute a seguinte sequência de comandos:
   1. tar xzvf mpich-3.3.2.tar.gz
   2. cd mpich-3.3.2
@@ -38,8 +38,20 @@ Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX
 instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
 ## jasper-1.900.1
-Para instalar o jasper-1.900.1, baixe o arquivo em XXXXXX
-instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.
+* wget http://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/jasper-1.900.1.tar.gz
+
+Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/intel/1.900.1,  (esse diretório é apenas uma sugestão).
+* No diretório onde está o jasper-1.900.1.tar.gz execute a seguinte sequência de comandos:
+1. tar xzvf jasper-1.900.1.tar.gz
+2. cd jasper-1.900.1
+3. ./configure --prefix=/usr/local/NETCDF/jasper/intel/1.900.1
+4. make -j6
+5. make -j6 install
+6. cd ..
+
+
+
 
 ## libpng-1.2.50
 Para instalar o libpng-1.2.50, baixe o arquivo em XXXXXX

@@ -1,10 +1,10 @@
 # Pré-requisitos:
 Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
-* mpich-3.0.4
-* netcdf-4.1.3
-* Jasper-1.900.1
-* libpng-1.2.50
-* zlib-1.2.7
+* mpich
+* Jasper
+* libpng
+* zlib
+* netcdf
 
 ***
 
@@ -69,8 +69,17 @@ Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/i
    6. cd ..
 
 ## zlib-1.2.7 ou superior
-Para instalar o zlib-1.2.7, baixe o arquivo em XXXXXX
-instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+Para instalar o _**zlib**_, baixe o arquivo utilizando o link abaixo.
+* wget https://www.zlib.net/fossils/zlib-1.2.11.tar.gz
+
+Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel/1.2.11,  (esse diretório é apenas uma sugestão).
+   1. tar xzvf zlib-1.2.11.tar.gz
+   2. cd zlib-1.2.11
+   3. ./configure --prefix=/usr/local/NETCDF/zlib/intel/1.2.11
+   4. make -j6
+   5. make -j6 install
+   6. cd ..
+
 
 ## NetCdf-4.1.3 ou superior
 Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX

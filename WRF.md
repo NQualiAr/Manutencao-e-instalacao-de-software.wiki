@@ -43,12 +43,12 @@ Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/intel/1.900.1,  (esse diretório é apenas uma sugestão).
 * No diretório onde está o jasper-1.900.1.tar.gz execute a seguinte sequência de comandos:
-1. tar xzvf jasper-1.900.1.tar.gz
-2. cd jasper-1.900.1
-3. ./configure --prefix=/usr/local/NETCDF/jasper/intel/1.900.1
-4. make -j6
-5. make -j6 install
-6. cd ..
+   1. tar xzvf jasper-1.900.1.tar.gz
+   2. cd jasper-1.900.1
+   3. ./configure --prefix=/usr/local/NETCDF/jasper/intel/1.900.1
+   4. make -j6
+   5. make -j6 install
+   6. cd ..
 
 
 

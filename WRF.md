@@ -5,6 +5,21 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
 instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 
+## Como muitas das bibliotecas a seguir irão necessitar dessas diretrizes, execute as linhas abaixo antes de continuar a instalação:
+
+* export CC=icc
+* export CXX=icpc
+* export FC=ifort
+* export F77=ifort
+* export F90=ifort
+* export CPP='icc -E'
+* export CXXCPP='icpc -E'
+* export CFLAGS='-O2 -xHost -ip -no-prec-div -static-intel'
+* export CXXFLAGS='-O2 -xHost -ip -no-prec-div -static-intel'
+* export FFLAGS='-O2 -xHost -ip -no-prec-div -static-intel'
+* export FCFLAGS='-m64'
+
+
 ## mpich-3.0.1 ou superior
 Para instalar o mpich, baixe o arquivo utilize o link abaixo.
 * wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz

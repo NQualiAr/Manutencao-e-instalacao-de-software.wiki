@@ -1,7 +1,29 @@
-# Instalação: Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
-* Compilador de fortran, C e C++
-* mpich-3.0.1 ou superior
-* NetCdf-4.1.3 ou superior
-* jasper-1.900.1
-* libpng-1.2.50
-* zlib-1.2.7 ou superior
+# Pré-requisitos:
+Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
+
+## Compilador de fortran, C e C++
+Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+## mpich-3.0.1 ou superior
+Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+## NetCdf-4.1.3 ou superior
+Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+## jasper-1.900.1
+Para instalar o jasper-1.900.1, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+## libpng-1.2.50
+Para instalar o libpng-1.2.50, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+## zlib-1.2.7 ou superior
+Para instalar o zlib-1.2.7, baixe o arquivo em XXXXXX
+instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+
+# Baixando os arquivos do WRF
+Baixe os aquivos em...

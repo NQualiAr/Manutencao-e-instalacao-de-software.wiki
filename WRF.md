@@ -9,7 +9,7 @@ instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
 Para instalar o mpich, baixe o arquivo utilize o link abaixo.
 * wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz
 
-Veja que o mpich3 será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sujestão).
+Veja que o mpich3 será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sugestão).
 * No diretório onde está o mpich-3.3.2.tar.gz execute a seguinte sequência de comandos:
   1. tar xzvf mpich-3.3.2.tar.gz
   2. cd mpich-3.3.2

@@ -5,7 +5,7 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 * libpng
 * zlib
 * HDF5 (opcional, porém pode ser utilizado por outros programas)
-* netcdf
+* NetCDF
 
 ***
 
@@ -99,8 +99,8 @@ Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    6. cd ..
    
      
-## NetCdf-4.1.3 
-Veja que o _**NetCdf**_ será instalado no diretório /usr/local/NETCDF/netcdf/intel/4.1.3,  (esse diretório é apenas uma sugestão).
+## Netcdf-4.1.3 
+Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/intel/4.1.3,  (esse diretório é apenas uma sugestão).
    1. git clone  https://github.com/erdc/netCDF.git netcdf-4.1.3
       * para ter certeza da versão baixada, olhar o arquivo "README.md" dentro da pasta de instalação. 
    2. cd netcdf-4.1.3

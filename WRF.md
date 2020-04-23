@@ -4,6 +4,7 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 * Jasper
 * libpng
 * zlib
+* HDF5 (opcional, porém pode ser utilizado por outros programas)
 * netcdf
 
 ***

@@ -80,6 +80,21 @@ Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    5. make -j6 install
    6. cd ..
 
+### O _**HDF5**_ é uma bibliotecas complementar e pode ser utilizado por outros modelos. Fica a sugestão de realizar sua instalação antes do NetCdf.
+
+Para instalar o _**HDF5**_, baixe o arquivo utilizando o link abaixo.
+* wget  https://support.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.10.5.tar.gz
+
+Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel/1.2.11,  (esse diretório é apenas uma sugestão).
+   1. tar xzvf hdf5-1.10.5.tar.gz
+   2. cd hdf5-1.10.5
+   3. ./configure --prefix=/usr/local/NETCDF/hdf5/intel/1.10.5 --with-zlib=/usr/local/NETCDF/zlib/intel/1.2.11 --enable-unsupported --enable-static --enable-threadsafe --enable-fortran --enable-cxx
+   4. make -j6
+   5. make -j6 install
+   6. cd ..
+   
+     
+
 
 ## NetCdf-4.1.3 ou superior
 Para instalar o NetCdf-4.1.3 ou superior, baixe o arquivo em XXXXXX

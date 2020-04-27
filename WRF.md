@@ -108,6 +108,21 @@ Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/i
    5. make check
    6. make -j6 install
    7. cd ..
-
+***
 
 # WRF - Instalação:
+
+* Uma vez que os pré-requisitos estão instalados, é possível inicializar a instalação do WRF.
+* Seus arquivos para instalação podem ser obtidos no link abaixo:
+   - https://www2.mmm.ucar.edu/wrf/users/download/get_source.html
+   - caso não tenha um cadastro como usuário, acesse "New Users" e faça o seu, se já possui clique em "Returning Users".
+
+Existem duas formas de obter o WRF.
+1.  "Clonagem" do código direto do repositório público dos mantenedores do WRF:      
+* WRF (código fonte) - inclui (WRF, WRFDA e o WRF-Chem)  `git clone https://github.com/wrf-model/WRF`
+* WPS (pré-processador do WRF)   `git clone https://github.com/wrf-model/WPS`
+
+2. Aquisição do código fonte sem pré-compilação. Nesse caso é necessária a descompactação e compilação dos módulos do WRF.
+* https://github.com/wrf-model/WRF/releases/tag/v4.2
+* https://github.com/wrf-model/WPS/releases/tag/v4.2
+  * no final de cada página existem os arquivos fonte nos formatos zip e tar.gz, Windows e Linux, respectivamente.

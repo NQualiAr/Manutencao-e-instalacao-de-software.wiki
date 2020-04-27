@@ -98,7 +98,6 @@ Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    5. make -j6 install
    6. cd ..
    
-     
 ## Netcdf-4.1.3 
 Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/intel/4.1.3,  (esse diretório é apenas uma sugestão).
    1. git clone  https://github.com/erdc/netCDF.git netcdf-4.1.3
@@ -110,3 +109,5 @@ Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/i
    6. make -j6 install
    7. cd ..
 
+
+# WRF - Instalação:

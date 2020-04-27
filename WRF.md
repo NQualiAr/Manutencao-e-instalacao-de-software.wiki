@@ -110,7 +110,7 @@ Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/i
    7. cd ..
 ***
 
-# WRF - Instalação:
+# WRF - Aquisição dos arquivos de instalação:
 
 * Uma vez que os pré-requisitos estão instalados, é possível inicializar a instalação do WRF.
 * Seus arquivos para instalação podem ser obtidos no link abaixo:
@@ -126,3 +126,10 @@ Existem duas formas de obter o WRF.
 * https://github.com/wrf-model/WRF/releases/tag/v4.2
 * https://github.com/wrf-model/WPS/releases/tag/v4.2
   * no final de cada página existem os arquivos fonte nos formatos zip e tar.gz, Windows e Linux, respectivamente.
+
+# WRF - Compilação:
+Nessa parte será feita a compilação utilizando o modo clássico.
+1- acesse a pasta no qual o WRF será instalado e extraia o arquivo. `tar -xvf wrf.tar.gz` 
+2- cd wrf
+3- ./configure
+   * Nessa parte você deve escolher o compilador (nosso caso intel) e também escolher entre os três tipos de paralelismo disponíveis no código (smpar, dmpar ou dm+sm). Normalmente escolhe-se dmpar. Uma breve pesquisa na internet pode mostrar a diferença entre cada modo e o que melhor se encaixe na sua utilização.

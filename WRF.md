@@ -13,9 +13,11 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 ***
 
 ## Compilador de fortran, C e C++
-Para instalar o compilador fortran, C e C++, baixe o arquivo em: https://software.intel.com/en-us/parallel-studio-xe/choose-download 
-
-instale no diretório /opt/intel, usando o comando XXXXX
+Para instalar o compilador fortran, C e C++:
+  * obtenha o arquivo em: https://software.intel.com/en-us/parallel-studio-xe/choose-download 
+      * `lembre-se que é necessário um e-mail institucional para ter acesso a esse arquivo !!!`
+  * Descompacte o arquivo tar -xvf parallel_studio_xe_2020_cluster_edition.tgz
+      * instale no diretório /opt/intel, usando o comando ./install.sh e siga as instruções
 
 ## Como muitas das bibliotecas a seguir irão necessitar dessas diretrizes, execute as linhas abaixo antes de continuar a instalação:
 
@@ -155,3 +157,7 @@ Nessa parte será feita a compilação utilizando o modo clássico.
         *WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
 
 4- ./compile >> log.compile
+    * verifique se os arquivos executáveis nas pastas:
+       1- geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
+       2- ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
+       3- metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe

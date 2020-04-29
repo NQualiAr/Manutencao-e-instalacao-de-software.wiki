@@ -13,8 +13,9 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 ***
 
 ## Compilador de fortran, C e C++
-Para instalar o compilador fortran, C e C++, baixe o arquivo em XXXXXX
-instale no diretório XXXX/XXXX/XXXXXX, usando o comando XXXXX
+Para instalar o compilador fortran, C e C++, baixe o arquivo em: https://software.intel.com/en-us/parallel-studio-xe/choose-download 
+
+instale no diretório /opt/intel, usando o comando XXXXX
 
 ## Como muitas das bibliotecas a seguir irão necessitar dessas diretrizes, execute as linhas abaixo antes de continuar a instalação:
 
@@ -150,3 +151,7 @@ Nessa parte será feita a compilação utilizando o modo clássico.
         * setenv JASPERLIB /usr/local/NETCDF/jasper/intel/1.900.1/lib
         * setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
 3- ./configure
+   * verifique no arquivo configure.wrf se tem a linha com o diretório do WRF
+        *WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
+
+4- ./compile >> log.compile

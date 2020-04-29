@@ -157,6 +157,7 @@ Nessa parte será feita a compilação utilizando o modo clássico.
         * WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
 
 4- ./compile >> log.compile
+
     * verifique se os arquivos executáveis nas pastas:
         * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
         * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe

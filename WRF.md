@@ -44,7 +44,7 @@ Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  
   1. tar xzvf mpich-3.3.2.tar.gz
   2. cd mpich-3.3.2
   3. ./configure --prefix=/opt/mpich3/intel/3.3.2
-  4. make -j6
+  4. make -j6  (j6 ===> o 6 indica o número de processadores que serão utilizados na compilação, depende de cada máquina)
   5. make -j6 install
   6. cd ..
 
@@ -162,3 +162,10 @@ Nessa parte será feita a compilação utilizando o modo clássico.
         * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
         * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
         * metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe
+
+# WRF - Aquisição dos dados geográficos:
+* Por padrão o WRF utiliza dados disponibilizados em sua página: 
+ `https://www2.mmm.ucar.edu/wrf/users/download/get_sources_wps_geog.html`
+ * clique em "Download Highest Resolution of each Mandatory Field"
+ * descompacte o arquivo tar -xvf geog_high_res_mandatory.tar.gz 
+ * Por padrão, renomeia-se o diretório criado para WPS_GEOG, mas não é necessário. Lembre-se de colocar o nome correto na variável "geog_data_path" no arquivo namelist.wps.

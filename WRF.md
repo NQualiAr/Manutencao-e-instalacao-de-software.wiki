@@ -158,6 +158,6 @@ Nessa parte será feita a compilação utilizando o modo clássico.
 
 4- ./compile >> log.compile
     * verifique se os arquivos executáveis nas pastas:
-         * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
-         * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
-         * metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe
+          * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
+          * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
+          * metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe

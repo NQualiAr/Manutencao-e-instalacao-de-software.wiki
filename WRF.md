@@ -141,12 +141,12 @@ Nessa parte será feita a compilação utilizando o modo clássico.
 Nessa parte será feita a compilação utilizando o modo clássico.
 1- acesse a pasta no qual o WPS será instalado e extraia o arquivo. `tar -xvf wps.tar.gz` 
 2- cd wps
-   * certifique-se que as variáveis do JASPER foram setadas corretamente.
-   * caso não tenha as colocado em um arquivo .bashrc ou .bash_profile
-   a- export JASPERLIB=/usr/local/NETCDF/jasper/intel/1.900.1/lib
-   b- export JASPERINC=/usr/local/NETCDF/jasper/intel/1.900.1/include
+   * certifique-se que as variáveis do JASPER foram setadas corretamente no .bashrc ou .bash_profile.
+   * caso esteja utilizando o BASH: 
+        * export JASPERLIB=/usr/local/NETCDF/jasper/intel/1.900.1/lib
+        * export JASPERINC=/usr/local/NETCDF/jasper/intel/1.900.1/include
    
    * caso esteja utilizando cshel:
-   a- setenv JASPERLIB /usr/local/NETCDF/jasper/intel/1.900.1/lib
-   b- setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
+        * setenv JASPERLIB /usr/local/NETCDF/jasper/intel/1.900.1/lib
+        * setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
 3- ./configure

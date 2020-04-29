@@ -169,3 +169,36 @@ Nessa parte será feita a compilação utilizando o modo clássico.
  * clique em "Download Highest Resolution of each Mandatory Field"
  * descompacte o arquivo tar -xvf geog_high_res_mandatory.tar.gz 
  * Por padrão, renomeia-se o diretório criado para WPS_GEOG, mas não é necessário. Lembre-se de colocar o nome correto na variável "geog_data_path" no arquivo namelist.wps.
+
+# WRF - Criação do diretório de simulação:
+Por padrão, cada usuário deve ter acesso ao diretório de instalação do WRF para que possa executar os arquivos necessários. Todavia, essa forma de utilização pode trazer alguns problemas. Sendo assim, uma forma segura é criar links das pastas do WRF/WPS para cada um os usuários e assim elimina-se os problemas de acesso.
+
+1. Cada usuário do WRF deverá criar uma pasta de utilização. Exemplo: mkdir /home/meunome/wrf
+2. Fazer o link dos arquivos do WRF para esta pasta
+   * cd /home/meunome/wrf
+   * ln -sf /ondeestaoWRF/run/* . 
+   * ln -sf /ondeestaoseuWPS/* .
+   * Apague os arquivos namelist.input, namelist.wps e Vtable, pois como serão links, qualquer pessoa que os altere, irá alterar o seu também.
+   * Agora faça uma cópia destes arquivos para sua pasta: cp /ondeestaseuWRF/run/namelist.input .
+   *                                                      cp /ondeestaseuWPS/namelist.wps .  
+   *                                                      cp /ondeestaseuWPS/ungrib/Variable_Tables/Vtable.??? esse arquivo depende do seu uso específico. Nesse caso utilizaremos o arquivo  **Vtable.GFS**. Feito isso, faça o link desse arquivo para a variável Vtable com o seguinte comando:  `ln -sf Vtable.GFS Vtable`.
+
+# WRF - Simulação:
+
+Com todos os arquivos no local certo, a execução do WRF e seu pré-processador se torna possível com os seguintes comandos:
+
+* WPS
+1. ./link_grib.csh /ondeestaoseusdadosmeteorologicos/GFS ou fnl
+2. ./geogrid.exe
+3. ./ungrib.exe
+4. ./metgrid.exe
+
+* WRF
+1. mpirun -np 1 ./real.exe. O comando ./real.exe pode ser executado somente ele, pois roda somente em "serial"
+   * -np 1 indica o número de processadores a serem utilizados nessa parte. 
+   * Verifique o sucesso de sua rodada olhando o arquivo rsl.error.0000 com o comando: `tail rsl.error.0000`. Existem outras formas de olhar esse arquivo, esta apresentada é a mais básica.
+   * Verifique se os arquivos "wrfbdy_d01" e "wrfinput_d*" foram criados. Caso afirmativo é só rodar o WRF com o comando:
+2. mpirun -np 8 ./wrf.exe
+   * -np 8 indica o número de processadores a serem utilizados. Aqui o processamento em paralelo do WRF pode ser utilizado. 
+   * * Verifique o sucesso de sua rodada olhando o arquivo rsl.error.0000 com o comando: `tail rsl.error.0000`, deve aparecer a mensagem de SUCESSO, no final do arquivo e devem ser gerados os arquivos wrfout_d*.
+                 

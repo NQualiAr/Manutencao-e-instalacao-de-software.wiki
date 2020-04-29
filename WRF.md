@@ -154,10 +154,10 @@ Nessa parte será feita a compilação utilizando o modo clássico.
         * setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
 3- ./configure
    * verifique no arquivo configure.wrf se tem a linha com o diretório do WRF
-        *WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
+        * WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
 
 4- ./compile >> log.compile
     * verifique se os arquivos executáveis nas pastas:
-          * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
-          * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
-          * metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe
+        * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe
+        * ungrib.exe ->  ls ungrib/*.exe  e deverá aparecer o arquivo ungrib.exe
+        * metgrid.exe -> ls metgrid/*.exe e deverá aparecer o arquivo metgrid.exe

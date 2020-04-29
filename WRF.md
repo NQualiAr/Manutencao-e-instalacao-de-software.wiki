@@ -179,9 +179,10 @@ Por padrão, cada usuário deve ter acesso ao diretório de instalação do WRF 
    * ln -sf /ondeestaoWRF/run/* . 
    * ln -sf /ondeestaoseuWPS/* .
    * Apague os arquivos namelist.input, namelist.wps e Vtable, pois como serão links, qualquer pessoa que os altere, irá alterar o seu também.
-   * Agora faça uma cópia destes arquivos para sua pasta: cp /ondeestaseuWRF/run/namelist.input .
-   *                                                      cp /ondeestaseuWPS/namelist.wps .  
-   *                                                      cp /ondeestaseuWPS/ungrib/Variable_Tables/Vtable.??? esse arquivo depende do seu uso específico. Nesse caso utilizaremos o arquivo  **Vtable.GFS**. Feito isso, faça o link desse arquivo para a variável Vtable com o seguinte comando:  `ln -sf Vtable.GFS Vtable`.
+   * Agora faça uma cópia destes arquivos para sua pasta:
+      1. cp /ondeestaseuWRF/run/namelist.input .
+      2. cp /ondeestaseuWPS/namelist.wps .  
+      3. cp /ondeestaseuWPS/ungrib/Variable_Tables/Vtable.??? esse arquivo depende do seu uso específico. Nesse caso utilizaremos o arquivo  **Vtable.GFS**. Feito isso, faça o link desse arquivo para a variável Vtable com o seguinte comando:  `ln -sf Vtable.GFS Vtable`.
 
 # WRF - Simulação:
 

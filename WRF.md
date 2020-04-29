@@ -133,3 +133,20 @@ Nessa parte será feita a compilação utilizando o modo clássico.
 2- cd wrf
 3- ./configure
    * Nessa parte você deve escolher o compilador (nosso caso intel) e também escolher entre os três tipos de paralelismo disponíveis no código (smpar, dmpar ou dm+sm). Normalmente escolhe-se dmpar. Uma breve pesquisa na internet pode mostrar a diferença entre cada modo e o que melhor se encaixe na sua utilização.
+   * Feito sua escolha, temos que compilar o WRF.
+4- ./compile em_real >> real.log (isso irá compilar o WRF e criar um arquivo com o log da instalação)
+   * após o término, verifique na pasta "main" se foram gerados os arquivos: wrf.exe, real.exe, ndown.exe e tc.exe
+
+# WPS - Compilação:
+Nessa parte será feita a compilação utilizando o modo clássico.
+1- acesse a pasta no qual o WPS será instalado e extraia o arquivo. `tar -xvf wps.tar.gz` 
+2- cd wps
+   * certifique-se que as variáveis do JASPER foram setadas corretamente.
+   * caso não tenha as colocado em um arquivo .bashrc ou .bash_profile
+   a- export JASPERLIB=/usr/local/NETCDF/jasper/intel/1.900.1/lib
+   b- export JASPERINC=/usr/local/NETCDF/jasper/intel/1.900.1/include
+   
+   * caso esteja utilizando cshel:
+   a- setenv JASPERLIB /usr/local/NETCDF/jasper/intel/1.900.1/lib
+   b- setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
+3- ./configure

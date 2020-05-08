@@ -21,7 +21,14 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/ioa
        * BIN= Linux2_x86_64               colocar     BIN= Linux2_x86_64ifort
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf                                                                -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz                                               -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz
-       * make configure
+       
+       * Editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas ultimas. Deixando-as como a sequência abaixo: 
+              1.  OMPFLAGS  = -qopenmp   # for Intel compilers, version 16 or later.   
+              2.  OMPLIBS   = -qopenmp
+              3.  #OMPFLAGS  = -openmp   "comentar essa linha"
+              4.  #OMPLIBS   = -openmp   "comentar essa linha"
+       * Saia do arquivo Makefile
+       * execute o comando: `make configure`
 
 ## MCIP-V4.1
 Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.

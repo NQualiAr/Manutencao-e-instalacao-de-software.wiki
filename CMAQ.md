@@ -43,3 +43,97 @@ Em "src/Makefile"
 Em "src/"
         make >> mcip-log.txt
 
+
+
+
+## SMOKE-V4.7
+
+Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smoke/4.7,  (esse diretório é apenas uma sugestão).
+
+Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.
+1. SMOKE
+git clone https://github.com/CEMPD/SMOKE.git       smoke-v4.7
+
+2. Programas adicionais
+wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh
+wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_ install_v47.csh
+wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz
+wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz
+
+3. baixar o arquivo : CENTRALIZED_IO_MODULE.F77
+https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2 
+
+export SMK_HOME=/export/apps/models/smoke/4.7
+cd ${SMK_HOME}
+source smoke_install_v47.csh
+ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis foram gerados
+
+
+
+## CMAQ
+* Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. Ele deve ser colocado na pasta:
+`Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`
+
+* Exports necessários para a compilação do CMAQ
+1. export extra_lib="-lpthread"
+1. export compiler=ifort
+1. export myFC=ifort
+1. export myCC=icc
+1. export myLINK_FLAG="-static-intel -qopenmp -lpthread"
+1. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"
+1. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"
+1. export  myCFLAGS="-O2"
+
+
+
+
+
+
+     4	11:59	mkdir cmaq5.3
+     6	11:59	setenv CMAQ_HOME /opt/apps_intel/cmaq/cmaq5.3/
+    14	12:09	cd scripts/
+    26	12:21	cd BLD_CCTM_v53_intel/
+    31	12:26	source config_cmaq.csh inel
+    34	12:27	./bldit_cctm.csh intel | & tee bld_cmaq5.3.log
+    59	13:10	ln -sf ../ioapi/fixed_src/* .
+    62	13:10	cd /opt/apps_intel/cmaq/
+    64	13:11	cd cmaq5.3/
+   106	13:17	cd CCTM/
+   108	13:18	cd src/cio/
+   111	13:18	rm centralized_io_module.F
+   156	13:28	git clone -b master https://github.com/USEPA/CMAQ CMAQ_REPO
+   158	13:29	cd CMAQ_REPO/CCTM/src/cio/
+wget https://github.com/USEPA/CMAQ/blob/master/DOCS/Known_Issues/CMAQv5.3-i2/centralized_io_module.F
+   
+   172	13:33	pwd
+   173	13:33	./bldit_project.csh
+   178	13:35	echo $CMA_HOME
+   179	13:35	echo $CMAQ_HOME
+   181	13:35	source config_cmaq.csh intel
+   
+   187	13:40	rm -fr BLD_CCTM_v53_intel
+   
+   
+   194	13:44	source ../../config_cmaq.csh intel
+   197	13:47	rm -fr BLD_CCTM_v53_intel/
+   198	13:48	cd ../..//
+   200	13:48	cd CMAQ_REPO/
+   202	13:48	cd CCTM/src/c
+   203	13:48	cd CCTM/src/cio/
+   205	13:48	cp -fr centralized_io_module.F_OLD centralized_io_module.F
+   206	13:50	git clone DOCS/Known_Issues/CMAQv5.3-i2/centralized_io_module.F
+   208	13:52	less centralized_io_module.F
+   209	13:52	cd ../../
+   213	13:52	cd ..
+   215	13:52	cd CCTM/scripts/
+   217	13:52	./bldit_cctm.csh intel | & tee build_cctm.log
+   218	13:58	ls
+   219	13:58	ls BLD_CCTM_v53_intel/
+
+
+
+
+
+
+
+

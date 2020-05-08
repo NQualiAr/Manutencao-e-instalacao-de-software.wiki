@@ -58,14 +58,16 @@ Em "src/"
 Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smoke/4.7,  (esse diretório é apenas uma sugestão).
 
 Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.
-1. SMOKE
-git clone https://github.com/CEMPD/SMOKE.git       smoke-v4.7
+1. **SMOKE**
+git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7
 
-2. Programas adicionais
+2. **Programas adicionais para resolver problemas conhecidos na instalação e funcionamento do SMOKE - Bug fixes **
+Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`
 wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh
-wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_ install_v47.csh
 wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz
 wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz
+
+Mova esses arquivos para o diretório do SMOKE ou realize o download direto do diretório.
 
 3. baixar o arquivo : CENTRALIZED_IO_MODULE.F77
 https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2 

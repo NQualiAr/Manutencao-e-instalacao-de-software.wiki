@@ -152,7 +152,7 @@ Nessa parte será feita a compilação utilizando o modo clássico.
    * caso esteja utilizando cshel:
         * setenv JASPERLIB /usr/local/NETCDF/jasper/intel/1.900.1/lib
         * setenv JASPERINC /usr/local/NETCDF/jasper/intel/1.900.1/include
-3- ./configure
+3. ./configure
    * verifique no arquivo configure.wrf se tem a linha com o diretório do WRF
         * WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
 

@@ -59,13 +59,13 @@ Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smok
 
 Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.
 1. **SMOKE**
-git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7
+* git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7
 
 2. **Programas adicionais para resolver problemas conhecidos na instalação e funcionamento do SMOKE - Bug fixes **
 Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`
-wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh
-wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz
-wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz
 
 Mova esses arquivos para o diretório do SMOKE ou realize o download direto do diretório.
 
@@ -79,19 +79,20 @@ ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis f
 
 
 
+
 ## CMAQ
 * Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. Ele deve ser colocado na pasta:
 `Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`
 
 * Exports necessários para a compilação do CMAQ
 1. export extra_lib="-lpthread"
-1. export compiler=ifort
-1. export myFC=ifort
-1. export myCC=icc
-1. export myLINK_FLAG="-static-intel -qopenmp -lpthread"
-1. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"
-1. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"
-1. export  myCFLAGS="-O2"
+2. export compiler=ifort
+3. export myFC=ifort
+4. export myCC=icc
+5. export myLINK_FLAG="-static-intel -qopenmp -lpthread"
+6. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"
+7. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"
+8. export  myCFLAGS="-O2"
 
 
 

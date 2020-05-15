@@ -136,7 +136,7 @@ Existem duas formas de obter o WRF.
 * https://github.com/wrf-model/WPS/releases/tag/v4.2 
   
 **Existe ainda uma outra maneira:** 
-Acesse o site de usuários do modelo: `https://www2.mmm.ucar.edu/wrf/users/download/get_sources.html#curren`t
+Acesse o site de usuários do modelo: `https://www2.mmm.ucar.edu/wrf/users/download/get_sources.html#current`
 Nesse caso a versão disponibilizada lá é a 4.0
 
 # WRF - Compilação:

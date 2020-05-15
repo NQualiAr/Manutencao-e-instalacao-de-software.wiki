@@ -121,14 +121,23 @@ Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/i
    - caso não tenha um cadastro como usuário, acesse "New Users" e faça o seu, se já possui clique em "Returning Users".
 
 Existem duas formas de obter o WRF.
-1.  "Clonagem" do código direto do repositório público dos mantenedores do WRF:      
-* WRF (código fonte) - inclui (WRF, WRFDA e o WRF-Chem)  `git clone https://github.com/wrf-model/WRF`
-* WPS (pré-processador do WRF)   `git clone https://github.com/wrf-model/WPS`
+1.  "Clonagem" dos diretórios direto do repositório público WRF (Neste não precisa descompactar os arquivos):      
+* WRF (código fonte) - inclui (WRF, WRFDA e o WRF-Chem)  `git clone https://github.com/wrf-model/WRF.git`
+* WPS (pré-processador do WRF)   `git clone https://github.com/wrf-model/WPS.git`
+
 
 2. Aquisição do código fonte sem pré-compilação. Nesse caso é necessária a descompactação e compilação dos módulos do WRF.
+* wget https://github.com/wrf-model/WRF/archive/v4.2.tar.gz
+* wget https://github.com/wrf-model/WPS/archive/v4.2.tar.gz
+
+**ou** acesse o site abaixo e procure no final de cada página existem os arquivos fonte nos formatos zip e tar.gz, Windows e Linux, respectivamente.
+
 * https://github.com/wrf-model/WRF/releases/tag/v4.2
-* https://github.com/wrf-model/WPS/releases/tag/v4.2
-  * no final de cada página existem os arquivos fonte nos formatos zip e tar.gz, Windows e Linux, respectivamente.
+* https://github.com/wrf-model/WPS/releases/tag/v4.2 
+  
+**Existe ainda uma outra maneira:** 
+Acesse o site de usuários do modelo: `https://www2.mmm.ucar.edu/wrf/users/download/get_sources.html#curren`t
+Nesse caso a versão disponibilizada lá é a 4.0
 
 # WRF - Compilação:
 Nessa parte será feita a compilação utilizando o modo clássico.

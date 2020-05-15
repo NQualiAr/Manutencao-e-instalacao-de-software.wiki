@@ -139,20 +139,20 @@ Existem duas formas de obter o WRF.
 Acesse o site de usuários do modelo: `https://www2.mmm.ucar.edu/wrf/users/download/get_sources.html#current`
 Nesse caso a versão disponibilizada lá é a 4.0
 
-# WRF - Compilação:
-Nessa parte será feita a compilação utilizando o modo clássico.
-1- acesse a pasta no qual o WRF será instalado e extraia o arquivo. `tar -xvf wrf.tar.gz` 
-2- cd wrf
-3- ./configure
+# WRF - Compilação (Nessa parte será feita a compilação utilizando o modo clássico)
+
+1. acesse a pasta no qual o WRF será instalado e extraia o arquivo. `tar -xvf wrf.tar.gz` 
+2. cd wrf
+3. ./configure
    * Nessa parte você deve escolher o compilador (nosso caso intel) e também escolher entre os três tipos de paralelismo disponíveis no código (smpar, dmpar ou dm+sm). Normalmente escolhe-se dmpar. Uma breve pesquisa na internet pode mostrar a diferença entre cada modo e o que melhor se encaixe na sua utilização.
    * Feito sua escolha, temos que compilar o WRF.
-4- ./compile em_real >> real.log (isso irá compilar o WRF e criar um arquivo com o log da instalação)
+4. ./compile em_real >> real.log (isso irá compilar o WRF e criar um arquivo com o log da instalação)
    * após o término, verifique na pasta "main" se foram gerados os arquivos: wrf.exe, real.exe, ndown.exe e tc.exe
 
-# WPS - Compilação:
-Nessa parte será feita a compilação utilizando o modo clássico.
-1- acesse a pasta no qual o WPS será instalado e extraia o arquivo. `tar -xvf wps.tar.gz` 
-2- cd wps
+# WPS - Compilação (Nessa parte será feita a compilação utilizando o modo clássico)
+
+1. acesse a pasta no qual o WPS será instalado e extraia o arquivo. `tar -xvf wps.tar.gz` 
+2. cd wps
    * certifique-se que as variáveis do JASPER foram setadas corretamente no .bashrc ou .bash_profile.
    * caso esteja utilizando o BASH: 
         * export JASPERLIB=/usr/local/NETCDF/jasper/intel/1.900.1/lib
@@ -165,7 +165,7 @@ Nessa parte será feita a compilação utilizando o modo clássico.
    * verifique no arquivo configure.wrf se tem a linha com o diretório do WRF
         * WRF_DIR= seu caminho para o wrf. Normalmente usa-se assim: WRF_DIR=../WRF
 
-4- ./compile >> log.compile
+4. ./compile >> log.compile
 
     * verifique se os arquivos executáveis nas pastas:
         * geogrid.exe -> ls geogrid/*.exe e deverá aparecer o arquivo geogrid.exe

@@ -127,9 +127,9 @@ Existem duas formas de obter o WRF.
 
 
 2. Aquisição do código fonte sem pré-compilação. Nesse caso é necessária a descompactação e compilação dos módulos do WRF.
-* wget https://github.com/wrf-model/WRF/archive/v4.2.tar.gz
-* wget https://github.com/wrf-model/WPS/archive/v4.2.tar.gz
-
+* wget https://github.com/wrf-model/WRF/archive/v4.2.tar.gz   `ficará com o nome v4.2.tar.gz   => WRF`
+* wget https://github.com/wrf-model/WPS/archive/v4.2.tar.gz   `ficará com o nome v4.2.tar.gz.1 => WPS`
+Só uma questão de nomenclatura dos arquivos. Quando for descompactá-los, eles assumirão os nomes corretos !
 **ou** acesse o site abaixo e procure no final de cada página existem os arquivos fonte nos formatos zip e tar.gz, Windows e Linux, respectivamente.
 
 * https://github.com/wrf-model/WRF/releases/tag/v4.2

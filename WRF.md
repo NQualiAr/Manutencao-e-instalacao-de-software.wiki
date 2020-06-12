@@ -149,6 +149,12 @@ Nesse caso a versão disponibilizada lá é a 4.0
 4. ./compile em_real >> real.log (isso irá compilar o WRF e criar um arquivo com o log da instalação)
    * após o término, verifique na pasta "main" se foram gerados os arquivos: wrf.exe, real.exe, ndown.exe e tc.exe
 
+** em alguns casos pode ocorrer um erro na aquisição da variável JASPERLIB, mesmo com ela já configurada no "/etc/profile".
+Para resolver esse problema, é só alterar a linha 223 do arquivo /diretorio_do_WRF/arch/Configure.pl.
+
+* Altere a variável de "FALSE" para "TRUE": `$I_really_want_to_output_grib2_from_WRF = "TRUE"`
+
+
 # WPS - Compilação (Nessa parte será feita a compilação utilizando o modo clássico)
 
 1. acesse a pasta no qual o WPS será instalado e extraia o arquivo. `tar -xvf wps.tar.gz` 

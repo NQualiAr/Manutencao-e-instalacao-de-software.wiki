@@ -38,7 +38,7 @@ Veja que o _**mcipv4.1**_ será instalado no diretório /export/apps/models/mcip
 Em "src/Makefile"
     * Alterar os diretórios das variáveis abaixo <br>
        1. NETCDF =/usr/local/NETCDF/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
-       2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      <br>
+       2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      
     * Comentar<br>
        3. #PVM = /usr/local/pvm3<br>
     * Retirar<br>

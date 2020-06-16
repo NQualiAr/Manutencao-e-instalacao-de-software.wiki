@@ -25,7 +25,7 @@ Para instalar o compilador fortran, C e C++:
 * export CXX=icpc
 * export FC=ifort
 * export F77=ifort
-* export F90=ifort
+* export F90=ifort   **** não usar essa linha quando for compilar o _**mpich-3**_
 * export CPP='icc -E'
 * export CXXCPP='icpc -E'
 * export CFLAGS='-O2 -xHost -ip -no-prec-div -static-intel'

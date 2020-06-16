@@ -39,30 +39,30 @@ Em "src/Makefile"
     * Alterar os diretórios das variáveis abaixo <br>
        1. NETCDF =/usr/local/NETCDF/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
        2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      <br>
-    * Comentar
-       3. #PVM = /usr/local/pvm3
-    * Retirar
-       4. parâmetro "-lnetcdff"
-       5. parâmetro "-L$(PVM)/lib -lpvm3 \"
-    * Acrescentar na variável FFLAGS a opção -openmp
-       6. FFLAGS  = -openmp -FR -O3 -traceback -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64ifort
+    * Comentar<br>
+       3. #PVM = /usr/local/pvm3<br>
+    * Retirar<br>
+       4. parâmetro "-lnetcdff"<br>
+       5. parâmetro "-L$(PVM)/lib -lpvm3 \"<br>
+    * Acrescentar na variável FFLAGS a opção -openmp<br>
+       6. FFLAGS  = -openmp -FR -O3 -traceback -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64ifort<br>
 
-Em "src/"
-        make >> mcip-log.txt
+Em "src/"<br>
+        make >> mcip-log.txt<br>
 
 ## SMOKE-V4.7
 
-Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smoke/4.7,  (esse diretório é apenas uma sugestão).
+Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smoke/4.7,  (esse diretório é apenas uma sugestão).<br>
 
-Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.
+Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.<br>
 1. **SMOKE**
-* git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7
+* git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7<br>
 
 2. **Programas adicionais para resolver problemas conhecidos na instalação e funcionamento do SMOKE - Bug fixes **
-Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`
-* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh
-* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz
-* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz
+Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`<br>
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_install_v47.csh<br>
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.nctox.data.tar.gz<br>
+* wget https://github.com/CEMPD/SMOKE/releases/download/SMOKEv47_Oct2019/smoke_v47.Linux2_x86_64ifort.tar.gz<br>
 
 Mova esses arquivos para o diretório do SMOKE ou realize o download direto do diretório.
 
@@ -79,17 +79,17 @@ ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis f
 
 ## CMAQ
 * Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. Ele deve ser colocado na pasta:
-`Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`
+`Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`<br>
 
-* Exports necessários para a compilação do CMAQ
-1. export extra_lib="-lpthread"
-2. export compiler=ifort
-3. export myFC=ifort
-4. export myCC=icc
-5. export myLINK_FLAG="-static-intel -qopenmp -lpthread"
-6. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"
-7. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"
-8. export  myCFLAGS="-O2"
+* Exports necessários para a compilação do CMAQ <br>
+1. export extra_lib="-lpthread"<br>
+2. export compiler=ifort<br>
+3. export myFC=ifort<br>
+4. export myCC=icc<br>
+5. export myLINK_FLAG="-static-intel -qopenmp -lpthread"<br>
+6. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"<br>
+7. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"<br>
+8. export  myCFLAGS="-O2"<br>
 
 
 

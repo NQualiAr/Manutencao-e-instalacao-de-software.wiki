@@ -25,7 +25,7 @@ Para instalar o compilador fortran, C e C++:
 * export CXX=icpc
 * export FC=ifort
 * export F77=ifort
-* export F90=ifort        * `não usar essa linha quando for compilar o _**mpich-3**_`
+* export F90=ifort        `não usar essa linha quando for compilar o _**mpich-3**_`
 * export CPP='icc -E'
 * export CXXCPP='icpc -E'
 * export CFLAGS='-O2 -xHost -ip -no-prec-div -static-intel'
@@ -51,7 +51,7 @@ Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  
 ## jasper-1.900.1
 Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.
 
-Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/intel/1.900.1,  (esse diretório é apenas uma sugestão).
+Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/intel/1.900.1, <br> (esse diretório é apenas uma sugestão).
    * wget http://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/jasper-1.900.1.tar.gz
    * No diretório onde está o jasper-1.900.1.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf jasper-1.900.1.tar.gz

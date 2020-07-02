@@ -1,6 +1,6 @@
 # Pré-requisitos:
 Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
-* mpich
+* mpich ou openmpi
 * Jasper
 * libpng
 * zlib
@@ -47,6 +47,21 @@ Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  
   4. make -j6  (j6 ===> o 6 indica o número de processadores que serão utilizados na compilação, depende de cada máquina)
   5. make -j6 install
   6. cd ..
+
+## openmpi-4.0.4 ou superior
+Para instalar o _**openmpi**_, baixe o arquivo utilizando o link abaixo.
+
+Veja que o _**openmpi**_ será instalado no diretório /opt/openmpi/intel/4.0.4,  (esse diretório é apenas uma sugestão).
+  * Você pode acessar a página oficial para baixar o arquivo nas versões em rpm, .bz2 e .tar.gz `https://www.open-mpi.org/software/ompi/v4.0/`
+  * wget https://download.open-mpi.org/release/open-mpi/v4.0/openmpi-4.0.4.tar.gz
+  * No diretório onde está o openmpi-4.0.4.tar.gz execute a seguinte sequência de comandos:
+  1. tar xzvf openmpi-4.0.4.tar.gz
+  2. cd openmpi-4.0.4
+  3. ./configure --prefix=/opt/openmpi FC=ifort F77=ifort CC=icc CXX=icc --enable-static --disable-shared
+  4. make -j6  (j6 ===> o 6 indica o número de processadores que serão utilizados na compilação, depende de cada máquina)
+  5. make check
+  6. make -j6 install
+  7. cd ..
 
 ## jasper-1.900.1
 Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.

@@ -22,11 +22,13 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/ioa
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf                                                                -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz                                               -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz
        
-       * Editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas ultimas. Deixando-as como a sequência abaixo: 
-           1. OMPFLAGS  = -qopenmp   # for Intel compilers, version 16 or later.   
-           2. OMPLIBS   = -qopenmp
-           3. #OMPFLAGS  = -openmp   "comentar essa linha"
-           4. #OMPLIBS   = -openmp   "comentar essa linha"
+       * No arquivo Makeinclude.Linux2_x86_64ifort (dentro do diretório ioapi), editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas ultimas. Deixando-as como a sequência abaixo: 
+           1. #OMPFLAGS  = -openmp      # for Intel compilers, version 15 or earlier
+           2. #OMPLIBS   = -openmp
+           3. OMPFLAGS  = -openmp -qopenmp
+           4. OMPLIBS   = -openmp -qopenmp -qopenmp-link=static -shared_intel
+
+
        * Saia do arquivo Makefile
        * execute o comando: `make configure`
 

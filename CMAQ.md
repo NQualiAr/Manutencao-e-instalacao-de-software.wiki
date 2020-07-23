@@ -21,11 +21,11 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * BIN= Linux2_x86_64               colocar     BIN= Linux2_x86_64ifort
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
-       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \   <br>                                                           
+       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
                                                    -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz\ <br>
                                                    -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz <br>
 
-  * Segundo: no diretório ioapi é necessário editar dois arquivos.
+  * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
        * No arquivo Makeinclude.Linux2_x86_64ifort, editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas últimas. Deixando-as como a sequência abaixo: 
            1. #OMPFLAGS  = -openmp      # for Intel compilers, version 15 or earlier
@@ -35,10 +35,10 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
        * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
-       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
+       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2  "mude de acordo com sua instalação"
 
-  * Terceiro: no diretório "m3tools" é necessário editar arquivo "Makefile.nocpl.sed"  Makefile.nocpl.sed-old
-       * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl.sed Makefile.sed`.
+  * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
+       * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
        * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
 
   * execute o comando: `make configure`

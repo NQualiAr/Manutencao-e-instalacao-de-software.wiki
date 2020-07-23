@@ -11,26 +11,37 @@ Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os progr
 ## I/O API v3.2
 Para instalar o _**ioapi-3.2**_, baixe o arquivo utilizando o link abaixo.
 
-Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/ioapi/3.2,  (esse diretório é apenas uma sugestão).
+Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOAPI/3.2,  (esse diretório é apenas uma sugestão).
 
-  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/ioapi/3.2
-  * No diretório onde está o ioapi-3.2 edite as seguintes linhas do arquivo Makefile:
+  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/IOAPI/3.2
+  * Primeiro: no próprio diretório onde está o ioapi-3.2 é necessário editar o Makefile. 
        * Antes de editá-lo faça uma cópia: `cp -fr Makefile.template Makefile`
        * vi Makefile  
        **** EDITAR AS LINHAS ****
        * BIN= Linux2_x86_64               colocar     BIN= Linux2_x86_64ifort
+       * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
-       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf                                                                -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz                                               -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz
-       
-       * No arquivo Makeinclude.Linux2_x86_64ifort (dentro do diretório ioapi), editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas ultimas. Deixando-as como a sequência abaixo: 
+       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \   <br>                                                           
+                                                   -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz\ <br>
+                                                   -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz <br>
+
+  * Segundo: no diretório ioapi é necessário editar dois arquivos.
+       * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
+       * No arquivo Makeinclude.Linux2_x86_64ifort, editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas últimas. Deixando-as como a sequência abaixo: 
            1. #OMPFLAGS  = -openmp      # for Intel compilers, version 15 or earlier
            2. #OMPLIBS   = -openmp
            3. OMPFLAGS  = -openmp -qopenmp
            4. OMPLIBS   = -openmp -qopenmp -qopenmp-link=static -shared_intel
 
+       * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
+       * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
+       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
 
-       * Saia do arquivo Makefile
-       * execute o comando: `make configure`
+  * Terceiro: no diretório "m3tools" é necessário editar arquivo "Makefile.nocpl.sed"  Makefile.nocpl.sed-old
+       * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl.sed Makefile.sed`.
+       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
+
+  * execute o comando: `make configure`
 
 ## MCIP-V4.1
 Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.

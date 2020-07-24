@@ -22,8 +22,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
-                                                   -L/usr/local/NETCDF/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/NETCDF/zlib/intel/1.2.11/lib -lz\ <br>
-                                                   -L/usr/local/NETCDF/szip/intel/2.1.1/lib -lsz <br>
+                                                   -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
+                                                   -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
 
   * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
@@ -50,7 +50,7 @@ Veja que o _**mcipv4.1**_ será instalado no diretório /export/apps/models/mcip
 
 Em "src/Makefile"
     * Alterar os diretórios das variáveis abaixo <br>
-       1. NETCDF =/usr/local/NETCDF/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
+       1. NETCDF =/usr/local/deps/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
        2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      
     * Comentar<br>
        3. #PVM = /usr/local/pvm3<br>

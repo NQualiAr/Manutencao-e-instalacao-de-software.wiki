@@ -51,6 +51,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
   
 * execute o comando: `make configure`
 * execute o comando: `make all`
+* copie os arquivos do diretório: ioapi/fixed_src para o /Linux2_x86_64ifort
+   cd ioapi/fixed.src/* ../../Linux2_x86_64ifort
 
 ## MCIP-V4.1
 Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.

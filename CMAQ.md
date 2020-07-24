@@ -27,7 +27,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
   * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
-       * No arquivo Makeinclude.Linux2_x86_64ifort, editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como comentário as duas últimas. Deixando-as como a sequência abaixo: 
+       * No arquivo Makeinclude.Linux2_x86_64ifort, editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como 
+         comentário as duas últimas. Deixando-as como a sequência abaixo: 
            1. #OMPFLAGS  = -openmp      # for Intel compilers, version 15 or earlier
            2. #OMPLIBS   = -openmp
            3. OMPFLAGS  = -openmp -qopenmp
@@ -40,8 +41,16 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
        * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
+  
+* Agora faça o link das bibliotecas do NETCDF
 
-  * execute o comando: `make configure`
+     1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
+     2. Faça os links abaixo:
+        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdff.so . _Pode ser que não tenha essa biblioteca na sua versão do NETCDF_
+        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdf.so .
+  
+* execute o comando: `make configure`
+* execute o comando: `make all`
 
 ## MCIP-V4.1
 Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.

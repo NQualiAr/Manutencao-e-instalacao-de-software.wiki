@@ -102,6 +102,13 @@ ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis f
 
 
 ## CMAQ
+Veja que o _**CMAQ-v5.3.1**_ será instalado no diretório /export/apps/models/M3HOME/CMAQ/5.3.1,  (esse diretório é apenas uma sugestão).<br>
+
+Para instalar o _**CMAQ-v5.3.1**_, baixe o arquivo utilizando os links abaixo: .<br>
+1. **CMAQ-v5.3.1**
+git clone -b master https://github.com/USEPA/CMAQ.git CMAQ_REPO
+
+* Essa pasta CMAQ_REPO pode ficar em qualquer local no seu computador, no arquivo config_cmaq.csh o local de instalação do CMAQ pode ser alterado.
 * Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. Ele deve ser colocado na pasta:
 `Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`<br>
 

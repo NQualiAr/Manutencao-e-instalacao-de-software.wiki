@@ -21,11 +21,12 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3H
        * BIN= Linux2_x86_64               colocar     BIN= Linux2_x86_64ifort
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
+       * NA LINHA ABAIXO, Retirar o parâmetro "-lnetcdff" referente as versões acima do netcdf-4.1.3, que separam Fortran e C. 
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
                                                    -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
                                                    -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
 
-  * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
+    * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
        * No arquivo Makeinclude.Linux2_x86_64ifort, editar as linhas abaixo, retirando os "#" comentários das duas primeiras e adicionando "#" como 
          comentário as duas últimas. Deixando-as como a sequência abaixo: 
@@ -41,8 +42,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3H
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
        * Edite a linha BASEDIR = /export/apps/models/M3HOME/IOAPI/3.2 colocando o mesmo diretório do arquivo
-  
-* Agora faça o link das bibliotecas do NETCDF
+
+* crie o diretório ${BIN} e faça o link das bibliotecas do NETCDF
 
      1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
      2. Faça os links abaixo:
@@ -53,6 +54,13 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3H
 * execute o comando: `make all`
 * copie os arquivos do diretório: ioapi/fixed_src para o /Linux2_x86_64ifort
    cd ioapi/fixed.src/* ../../Linux2_x86_64ifort
+
+** Finalização:
+Se o arquivo "libioapi.a" for criado dentro do diretório ${BIN}, ou seja, `/export/apps/models/M3HOME/IOAPI/3.2/Linux2_x86_64ifort/`, então a 
+instalação foi concluída com êxito!
+
+
+
 
 ## MCIP-V4.1
 Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.

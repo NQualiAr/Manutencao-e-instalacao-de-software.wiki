@@ -11,9 +11,9 @@ Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os progr
 ## I/O API v3.2
 Para instalar o _**ioapi-3.2**_, baixe o arquivo utilizando o link abaixo.
 
-Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOAPI/3.2,  (esse diretório é apenas uma sugestão).
+Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3HOME/IOAPI/3.2,  (esse diretório é apenas uma sugestão).
 
-  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/IOAPI/3.2
+  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/M3HOME/IOAPI/3.2
   * Primeiro: no próprio diretório onde está o ioapi-3.2 é necessário editar o Makefile. 
        * Antes de editá-lo faça uma cópia: `cp -fr Makefile.template Makefile`
        * vi Makefile  
@@ -36,11 +36,11 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
        * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
-       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2  "mude de acordo com sua instalação"
+       * Edite a linha BASEDIR = /export/apps/models/M3HOME/IOAPI/3.2  "mude de acordo com sua instalação"
 
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
-       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
+       * Edite a linha BASEDIR = /export/apps/models/M3HOME/IOAPI/3.2 colocando o mesmo diretório do arquivo
   
 * Agora faça o link das bibliotecas do NETCDF
 
@@ -76,11 +76,11 @@ Em "src/"<br>
 
 ## SMOKE-V4.7
 
-Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/smoke/4.7,  (esse diretório é apenas uma sugestão).<br>
+Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/M3HOME/SMOKE/4.7,  (esse diretório é apenas uma sugestão).<br>
 
 Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.<br>
 1. **SMOKE**
-* git clone https://github.com/CEMPD/SMOKE.git   /export/apps/models/smoke/4.7<br>
+* git clone https://github.com/CEMPD/SMOKE.git  /export/apps/models/M3HOME/SMOKE/4.7 <br>
 
 2. **Programas adicionais para resolver problemas conhecidos na instalação e funcionamento do SMOKE - Bug fixes **
 Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`<br>
@@ -93,7 +93,7 @@ Mova esses arquivos para o diretório do SMOKE ou realize o download direto do d
 3. baixar o arquivo : CENTRALIZED_IO_MODULE.F77
 https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2 
 
-export SMK_HOME=/export/apps/models/smoke/4.7
+export SMK_HOME=/export/apps/models/M3HOME/SMOKE/4.7
 cd ${SMK_HOME}
 source smoke_install_v47.csh
 ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis foram gerados

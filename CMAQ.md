@@ -11,9 +11,9 @@ Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os progr
 ## I/O API v3.2
 Para instalar o _**ioapi-3.2**_, baixe o arquivo utilizando o link abaixo.
 
-Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3HOME/IOAPI/3.2,  (esse diretório é apenas uma sugestão).
+Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOAPI/3.2,  (esse diretório é apenas uma sugestão).
 
-  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/M3HOME/IOAPI/3.2
+  * git clone https://github.com/cjcoats/ioapi-3.2.git /export/apps/models/IOAPI/3.2
   * Primeiro: no próprio diretório onde está o ioapi-3.2 é necessário editar o Makefile. 
        * Antes de editá-lo faça uma cópia: `cp -fr Makefile.template Makefile`
        * vi Makefile  
@@ -37,11 +37,11 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3H
 
        * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
-       * Edite a linha BASEDIR = /export/apps/models/M3HOME/IOAPI/3.2  "mude de acordo com sua instalação"
+       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2  "mude de acordo com sua instalação"
 
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
-       * Edite a linha BASEDIR = /export/apps/models/M3HOME/IOAPI/3.2 colocando o mesmo diretório do arquivo
+       * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
 
 * crie o diretório ${BIN} e faça o link das bibliotecas do NETCDF
 
@@ -56,7 +56,7 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/M3H
    cd ioapi/fixed.src/* ../../Linux2_x86_64ifort
 
 ** Finalização:
-Se o arquivo "libioapi.a" for criado dentro do diretório ${BIN}, ou seja, `/export/apps/models/M3HOME/IOAPI/3.2/Linux2_x86_64ifort/`, então a 
+Se o arquivo "libioapi.a" for criado dentro do diretório ${BIN}, ou seja, `/export/apps/models/IOAPI/3.2/Linux2_x86_64ifort/`, então a 
 instalação foi concluída com êxito!
 
 

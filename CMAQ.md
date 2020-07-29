@@ -22,7 +22,6 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * INSTALL= ${HOME}                 colocar     INSTALL= ${BASEDIR}
        * CPLMODE    =                     colocar     CPLMODE    = nocpl
-       * NA LINHA ABAIXO, Retirar o parâmetro "-lnetcdff" referente as versões acima do netcdf-4.1.3, que separam Fortran e C. 
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
                                                    -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
                                                    -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
@@ -121,12 +120,12 @@ git clone -b master https://github.com/USEPA/CMAQ.git CMAQ_REPO
 2. acesse a pasta CMAQ_REPO e edite as linhas abaixo no arquivo config_cmaq.csh. (seu caminho pode variar de acordo com sua instalação)
 vi config_cmaq.csh
 
-  setenv CMAQ_HOME $cwd   coloque o seu diretório de instalação ==> exemplo: /export/apps/models/M3HOME/CMAQ/5.3.1 
+  setenv CMAQ_HOME $cwd   coloque o seu diretório de instalação ==> exemplo: /export/apps/models/CMAQ/5.3.1 
 
   #> I/O API, netCDF, and MPI library locations
-  setenv IOAPI_MOD_DIR   ioapi_mod_intel  ==> /export/apps/models/M3HOME/IOAPI/3.2/Linux2_x86_64ifort #> I/O API precompiled modules
-  setenv IOAPI_INCL_DIR  iopai_inc_intel  ==> /export/apps/models/M3HOME/IOAPI/3.2/Linux2_x86_64ifort #> I/O API include header files
-  setenv IOAPI_LIB_DIR   ioapi_lib_intel  ==> /export/apps/models/M3HOME/IOAPI/3.2/Linux2_x86_64ifort #> I/O API libraries
+  setenv IOAPI_MOD_DIR   ioapi_mod_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API precompiled modules
+  setenv IOAPI_INCL_DIR  iopai_inc_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API include header files
+  setenv IOAPI_LIB_DIR   ioapi_lib_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API libraries
   setenv NETCDF_LIB_DIR  netcdf_lib_intel ==> /usr/local/deps/netcdf/intel/4.1.3/lib                  #> netCDF directory path
   setenv NETCDF_INCL_DIR netcdf_inc_intel ==> /usr/local/deps/netcdf/intel/4.1.3/include              #> netCDF directory path
   setenv MPI_LIB_DIR     mpi_lib_intel    ==> /opt/openmpi                                            #> MPI directory path

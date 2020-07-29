@@ -20,7 +20,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        **** EDITAR AS LINHAS ****
        * BIN= Linux2_x86_64               colocar     BIN= Linux2_x86_64ifort
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
-       * NSTALL= ${HOME}                  colocar     INSTALL= ${BASEDIR}
+       * INSTALL= ${HOME}                 colocar     INSTALL= ${BASEDIR}
+       * CPLMODE    =                     colocar     CPLMODE    = nocpl
        * NA LINHA ABAIXO, Retirar o parâmetro "-lnetcdff" referente as versões acima do netcdf-4.1.3, que separam Fortran e C. 
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
                                                    -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>

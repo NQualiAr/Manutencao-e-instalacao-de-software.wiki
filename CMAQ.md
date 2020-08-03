@@ -1,8 +1,9 @@
 # Pré-requisitos:
 Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os programas.
 * I/O API (ioapi)
-* MCIP
-* SMOKE
+* MCIP  (em construção, julho 2020)
+* SMOKE (em construção, julho 2020)
+* CMAQ
 
 ***
 `No caso dessa instalação, estamos utilizando o compilador intel. Todavia, pode-se escolher qualquer outro. Mas algumas modificações na descrição do compilador devem ser alteradas!`

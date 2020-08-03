@@ -47,7 +47,7 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
      1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
      2. Faça os links abaixo:
-        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdff.so . _Pode ser que não tenha essa biblioteca na sua versão do NETCDF_
+        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdff.so . 
         ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdf.so .
   
 * execute o comando: `make configure`
@@ -61,26 +61,6 @@ instalação foi concluída com êxito!
 
 
 
-
-## MCIP-V4.1
-Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.
-
-Veja que o _**mcipv4.1**_ será instalado no diretório /export/apps/models/mcip/4.1,  (esse diretório é apenas uma sugestão).
-
-Em "src/Makefile"
-    * Alterar os diretórios das variáveis abaixo <br>
-       1. NETCDF =/usr/local/deps/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
-       2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      
-    * Comentar<br>
-       3. #PVM = /usr/local/pvm3<br>
-    * Retirar<br>
-       4. parâmetro "-lnetcdff"<br>
-       5. parâmetro "-L$(PVM)/lib -lpvm3 \"<br>
-    * Acrescentar na variável FFLAGS a opção -openmp<br>
-       6. FFLAGS  = -openmp -FR -O3 -traceback -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64ifort<br>
-
-Em "src/"<br>
-        make >> mcip-log.txt<br>
 
 ## SMOKE-V4.7
 
@@ -107,15 +87,18 @@ source smoke_install_v47.csh
 ls subsys/smoke/Linux2_x86_64ifort/ para verificar se os arquivos executáveis foram gerados
 
 
-
-
-## CMAQ
+## CMAQ-5.3.1
 Veja que o _**CMAQ-v5.3.1**_ será instalado no diretório /export/apps/models/M3HOME/CMAQ/5.3.1,  (esse diretório é apenas uma sugestão).<br>
 
 1. Para instalar o _**CMAQ-v5.3.1**_, baixe o arquivo utilizando os links abaixo: .<br>
 git clone -b master https://github.com/USEPA/CMAQ.git CMAQ_REPO
 
-* Essa pasta CMAQ_REPO pode ficar em qualquer local no seu computador, no arquivo config_cmaq.csh o local de instalação do CMAQ pode ser alterado.
+* Antes de começar a instalação, acesse a pasta CMAQ_REPO/CCTM/src/cio/ e apague o arquivo centralized_io_module.F
+* Execute o comando abaixo para que uma nova versão dele seja baixada.
+wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/centralized_io_module.F
+* Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. 
+
+* Essa pasta CMAQ_REPO pode ficar em qualquer local no seu computador, no arquivo config_cmaq.csh o local de instalação do CMAQ pode ser alterado. Todavia, nossa sugestão é colocá-la no mesmo diretório de instalação do CMAQ !
 
 2. acesse a pasta CMAQ_REPO e edite as linhas abaixo no arquivo config_cmaq.csh. (seu caminho pode variar de acordo com sua instalação)
 vi config_cmaq.csh
@@ -142,8 +125,7 @@ source ./config_cmaq.csh intel
 
 
 
-* Esse arquivo é a resolução de um problema encontrado por usuários do CMAQ. Ele deve ser colocado na pasta:
-`Replace CCTM/src/cio/centralized_io_module.F file in repository with the version located in the folder DOCS/Known_Issues/CMAQv5.3.1-i2. This code fix will also be included with the next minor CMAQ release.`<br>
+
 
 * Exports necessários para a compilação do CMAQ <br>
 1. export extra_lib="-lpthread"<br>
@@ -154,6 +136,30 @@ source ./config_cmaq.csh intel
 6. export myFFLAGS="-qopenmp -lpthread -fixed -132 -O3 -override-limits -fno-alias -mp1 -fp-model precise"<br>
 7. export  myFRFLAGS="-free -O3 -fno-alias -fp-model precise -mp1"<br>
 8. export  myCFLAGS="-O2"<br>
+
++++++ESTAMOS ATUALIZANDO AS INDICAÇÕES DAQUI PARA BAIXO. DESCULPE OS TRANSTORNOS (28/07/2020)
+## MCIP
+Para instalar o _**mcipv4.1**_, baixe o arquivo utilizando o link abaixo.
+
+Veja que o _**mcipv4.1**_ será instalado no diretório /export/apps/models/mcip/4.1,  (esse diretório é apenas uma sugestão).
+
+Em "src/Makefile"
+    * Alterar os diretórios das variáveis abaixo <br>
+       1. NETCDF =/usr/local/deps/netcdf/intel/4.1.3  (não é obrigatório o uso desse diretório escolha o que melhor se adeque ao seu sistema) <br> 
+       2. IOAPI_ROOT =/export/apps/models/ioapi/3.2      
+    * Comentar<br>
+       3. #PVM = /usr/local/pvm3<br>
+    * Retirar<br>
+       4. parâmetro "-lnetcdff"<br>
+       5. parâmetro "-L$(PVM)/lib -lpvm3 \"<br>
+    * Acrescentar na variável FFLAGS a opção -openmp<br>
+       6. FFLAGS  = -openmp -FR -O3 -traceback -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64ifort<br>
+
+Em "src/"<br>
+        make >> mcip-log.txt<br>
+
+
+
 
 
 
@@ -174,7 +180,7 @@ source ./config_cmaq.csh intel
    111	13:18	rm centralized_io_module.F
    156	13:28	git clone -b master https://github.com/USEPA/CMAQ CMAQ_REPO
    158	13:29	cd CMAQ_REPO/CCTM/src/cio/
-wget https://github.com/USEPA/CMAQ/blob/master/DOCS/Known_Issues/CMAQv5.3-i2/centralized_io_module.F
+
    
    172	13:33	pwd
    173	13:33	./bldit_project.csh

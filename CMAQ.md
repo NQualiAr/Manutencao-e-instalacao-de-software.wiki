@@ -10,7 +10,9 @@ Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os progr
 ***
 
 ## NETCDF C-4.7.4 e F-4.5.3
-OBS. Para a versão do **CMAQ v5.3.1** é necessária a instalação do NETCDF acima da versão 4.2. Esta versão já possui os módulos de C e fortran separados. Ele também necessita de uma instalação básica desses componentes. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF serão feitos.
+**OBSERVAÇÃO**
+Para a versão do _**CMAQ v5.3.1**_ é necessária a instalação do __**NETCDF**__ acima da versão 4.2. <br>
+Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também necessita de uma instalação básica do netcdf. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais, como por exemplo e HDF-5. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF em sua versão mais atualizada serão feitos.
 
 1. Baixar a versão do "C": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar
 2. Baixar a versão do "fortran": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar

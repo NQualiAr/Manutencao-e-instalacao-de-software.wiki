@@ -1,13 +1,34 @@
 # Pré-requisitos:
 Para o funcionamento do modelo fotoquímico CMAQ, fazem-se necessários os programas.
+* NetCDF versão mais atualizada
 * I/O API (ioapi)
-* MCIP  (em construção, julho 2020)
 * SMOKE (em construção, julho 2020)
 * CMAQ
 
 ***
 `No caso dessa instalação, estamos utilizando o compilador intel. Todavia, pode-se escolher qualquer outro. Mas algumas modificações na descrição do compilador devem ser alteradas!`
 ***
+
+## NETCDF C-4.7.4 e F-4.5.3
+OBS. Para a versão do **CMAQ v5.3.1** é necessária a instalação do NETCDF acima da versão 4.2. Esta versão já possui os módulos de C e fortran separados. Ele também necessita de uma instalação básica desses componentes. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF serão feitos.
+
+1. Baixar a versão do "C": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar
+2. Baixar a versão do "fortran": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar
+3. Descompactar os dois arquivos: 
+* cd /hd1/cluster_nqualiar <br>
+* tar -xzvf netcdf-c-4.7.4.tar.gz
+* tar -xzvf netcdf-fortran-4.5.3.tar.gz
+4. Acesse a pasta: netcdf-c-4.7.4/ 
+5. Execute o comando: `./configure --prefix=/usr/local/deps/netcdf/intel/c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static`
+6. make check install
+7. Para a compilação do netcdf-fortan, é preciso que o "include" do netcdf-c esteja no /etc/profile: <br>
+`LD_LIBRARY_PATH=$DIR/netcdf/intel/c-4.7.4/lib:$DIR/netcdf/intel/c-4.7.4/include:$LD_LIBRARY_PATH` <br>
+7. Acesse a pasta:  netcdf-fortran-4.5.3/ 
+8. Execute o comando: `./configure --prefix=/usr/local/deps/netcdf/intel/c-4.7.4` 
+9. make check install
+
+
+
 
 ## I/O API v3.2
 Para instalar o _**ioapi-3.2**_, baixe o arquivo utilizando o link abaixo.

@@ -98,7 +98,9 @@ wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/c
 
 * Essa pasta CMAQ_REPO pode ficar em qualquer local no seu computador, no arquivo config_cmaq.csh o local de instalação do CMAQ pode ser alterado. Todavia, nossa sugestão é colocá-la no mesmo diretório de instalação do CMAQ !
 
-2. acesse a pasta CMAQ_REPO e edite as linhas abaixo no arquivo config_cmaq.csh. (seu caminho pode variar de acordo com sua instalação)
+2. acesse a pasta CMAQ_REPO e execute o arquivo bldit_project.csh: `./bldit_project.csh intel` 
+
+3. acesse a pasta CMAQ_REPO e edite as linhas abaixo no arquivo config_cmaq.csh. (seu caminho pode variar de acordo com sua instalação)
 vi config_cmaq.csh
 
   setenv CMAQ_HOME $cwd   coloque o seu diretório de instalação ==> exemplo: /export/apps/models/CMAQ/5.3.1 
@@ -111,17 +113,23 @@ vi config_cmaq.csh
   setenv NETCDF_INCL_DIR netcdf_inc_intel ==> /usr/local/deps/netcdf/intel/4.1.3/include              #> netCDF directory path
   setenv MPI_LIB_DIR     mpi_lib_intel    ==> /opt/openmpi                                            #> MPI directory path
 
- 
-[...]
+* acrescente o seu compilador de MPI entre as aspas abaixo
+  setenv mpi_lib " "         #> No Library specification needed for mpiifort
+                            #> -lmpich for mvapich
+                            #> -lmpi for openmpi
+ [...]
         setenv myLINK_FLAG "-openmp"      ==> "-qopenmp"
 
 Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o compilador, nesse caso "intel". 
 
 source ./config_cmaq.csh intel
 
-
-
-
+4. Acesse as pasta PREP/icon, PREP/bcon e PREP/mcip para compilar os arquivos executáveis.
+    * PREP/icon    = editar o arquivo bldit_icon.csh (caso seja necessário) e execute: `./bldit_icon.csh intel`
+    * PREP/bcon    = editar o arquivo bldit_bcon.csh (caso seja necessário) e execute: `./bldit_bcon.csh intel`
+    * CCTM/scripts = editar o arquivo bldit_cctn.csh (caso seja necessário) e execute: `./bldit_cctm.csh intel`
+* O préprocessador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
+    * PREP/mcip    = editar o arquivo Makefile       (caso seja necessário) e execute: `make`
 
 
 

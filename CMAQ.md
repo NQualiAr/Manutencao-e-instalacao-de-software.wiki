@@ -76,6 +76,9 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
        * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
+       * Comentar a linha: `LIBS = -L${OBJDIR} -lioapi -lnetcdff -lnetcdf $(OMPLIBS) $(ARCHLIB) $(ARCHLIBS)`
+       * Descomentar a linha: `# LIBS = -L${OBJDIR} -lioapi `nf-config --libs` `nc-config --libs` $(OMPLIBS) $(ARCHLIB) $(ARCHLIBS)`
+       * OBS.: comentar uma linha é colocar "#" na sua frente. Isso é necessário para versões do NETCDF depois da v4.1.1
 
 * crie o diretório ${BIN} e faça o link das bibliotecas do NETCDF
 

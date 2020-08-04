@@ -56,7 +56,7 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * INSTALL= ${HOME}                 colocar     INSTALL= ${BASEDIR}
        * CPLMODE    =                     colocar     CPLMODE    = nocpl
-       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L${NETCDF}/lib -lnetcdff -lnetcdf  \                                                    
+       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L/usr/local/deps/netcdf/intel/c-4.7.4/lib -lnetcdff -lnetcdf  \                                                    
                                                    -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
                                                    -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
 
@@ -81,8 +81,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
      1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
      2. Faça os links abaixo:
-        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdff.so . 
-        ln -s /usr/local/deps/netcdf/intel/4.1.3/lib/libnetcdf.so .
+        ln -s /usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdff* . 
+        ln -s /usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdf*  .
   
 * execute o comando: `make configure`
 * execute o comando: `make all`

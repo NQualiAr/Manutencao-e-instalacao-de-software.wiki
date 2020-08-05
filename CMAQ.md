@@ -57,8 +57,9 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * INSTALL= ${HOME}                 colocar     INSTALL= ${BASEDIR}
        * CPLMODE    =                     colocar     CPLMODE    = nocpl
        * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L/usr/local/deps/netcdf/intel/c-4.7.4/lib -lnetcdff -lnetcdf  \                                                    
-                                                   -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
-                                                   -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
+                                                               -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 \ <br>
+                                                               -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
+                                                                -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
 
     * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
@@ -66,8 +67,10 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
          comentário as duas últimas. Deixando-as como a sequência abaixo: 
            1. #OMPFLAGS  = -openmp      # for Intel compilers, version 15 or earlier
            2. #OMPLIBS   = -openmp
-           3. OMPFLAGS  = -openmp -qopenmp
-           4. OMPLIBS   = -openmp -qopenmp -qopenmp-link=static -shared_intel
+           3. OMPFLAGS  = -qopenmp
+           4. OMPLIBS   = -qopenmp 
+       * Em ARCHFLAGS...
+       * Acrescentar a linha: `-DIOAPI_NCF4=1`
 
        * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
@@ -76,11 +79,9 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
   * Terceiro: no diretório "m3tools" (`cd m3tools/`) é necessário editar arquivo "Makefile.nocpl"
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
        * Edite a linha BASEDIR = /export/apps/models/IOAPI/3.2 colocando o mesmo diretório do arquivo
-       * Comentar a linha: `LIBS = -L${OBJDIR} -lioapi -lnetcdff -lnetcdf $(OMPLIBS) $(ARCHLIB) $(ARCHLIBS)`
-       * Descomentar a linha: `# LIBS = -L${OBJDIR} -lioapi `nf-config --libs` `nc-config --libs` $(OMPLIBS) $(ARCHLIB) $(ARCHLIBS)`
-       * OBS.: comentar uma linha é colocar "#" na sua frente. Isso é necessário para versões do NETCDF depois da v4.1.1
+       
 
-* crie o diretório ${BIN} e faça o link das bibliotecas do NETCDF
+  * crie o diretório ${BIN} e faça o link das bibliotecas do NETCDF: `mkdir ${BIN} ou make dirs`
 
      1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
      2. Faça os links abaixo:
@@ -90,7 +91,7 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 * execute o comando: `make configure`
 * execute o comando: `make all`
 * copie os arquivos do diretório: ioapi/fixed_src para o /Linux2_x86_64ifort
-   cd ioapi/fixed.src/* ../../Linux2_x86_64ifort
+   cp ioapi/fixed.src/* ../../Linux2_x86_64ifort
 
 ** Finalização:
 Se o arquivo "libioapi.a" for criado dentro do diretório ${BIN}, ou seja, `/export/apps/models/IOAPI/3.2/Linux2_x86_64ifort/`, então a 

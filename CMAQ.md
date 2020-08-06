@@ -71,6 +71,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
            4. OMPLIBS   = -qopenmp 
        * Em ARCHFLAGS...
        * Acrescentar a linha: `-DIOAPI_NCF4=1`
+  **OBSERVAÇÃO**
+*  A LINHA `-DIOAPI_NCF4=1` requer bibliotecas netCDF-4 ativadas para HDF, em vez de netCDF-3 PARA TODOS OS MAKEFILES. Para isso é necessário que as bibliotecas netCDF sejam criadas utilizando a flag `--disable-netcdf-4` <br>
 
        * Nessa mesma pasta, é necessário editar o arquivo "Makefile.nocpl".
        * Antes de editá-lo faça uma cópia: `cp Makefile.nocpl Makefile`.
@@ -160,8 +162,9 @@ wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/c
 
 Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o compilador, nesse caso "intel".  <br>
 
-source ./config_cmaq.csh intel
+./config_cmaq.csh intel
 
+* Dependendo do shellscript que você está utilizando, os comandos não irão funcionar. Eles são programados para serem executados em **c-shel**. Então execute o comando `csh` no seu prompt de comandos e execute o comando `./config_cmaq.csh intel` novamente
 4. Acesse as pasta PREP/icon, PREP/bcon e PREP/mcip para compilar os arquivos executáveis.
     * PREP/icon    = editar o arquivo bldit_icon.csh (caso seja necessário) e execute: `./bldit_icon.csh intel`
     * PREP/bcon    = editar o arquivo bldit_bcon.csh (caso seja necessário) e execute: `./bldit_bcon.csh intel`

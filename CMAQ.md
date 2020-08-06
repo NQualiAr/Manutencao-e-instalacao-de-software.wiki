@@ -169,7 +169,11 @@ Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o com
     * PREP/icon    = editar o arquivo bldit_icon.csh (caso seja necessário) e execute: `./bldit_icon.csh intel`
     * PREP/bcon    = editar o arquivo bldit_bcon.csh (caso seja necessário) e execute: `./bldit_bcon.csh intel`
     * CCTM/scripts = editar o arquivo bldit_cctn.csh (caso seja necessário) e execute: `./bldit_cctm.csh intel`
-* O préprocessador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
+* Caso dê erro nas bibliotecas do **netcdf e netcdff** edite as seguintes linhas e coloque o caminho completo: <br>
+ set LIB2 = remova "$netcdf_lib $extra_lib"  e escreva `/usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdf.a   `<br>
+ set LIB3 = remova "$netcdff_lib"            e escreva `/usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdff.a  `<br>
+
+* O pré-processador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
     * PREP/mcip    = editar o arquivo Makefile       (caso seja necessário) e execute: `make`
 
 

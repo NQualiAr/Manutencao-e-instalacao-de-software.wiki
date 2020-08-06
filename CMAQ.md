@@ -135,29 +135,30 @@ wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/c
 
 * Essa pasta CMAQ_REPO pode ficar em qualquer local no seu computador, no arquivo config_cmaq.csh o local de instalação do CMAQ pode ser alterado. Todavia, nossa sugestão é colocá-la no mesmo diretório de instalação do CMAQ !
 
-2. acesse a pasta CMAQ_REPO e execute o arquivo bldit_project.csh: `./bldit_project.csh intel` 
+2. Acesse a pasta CMAQ_REPO e execute o arquivo bldit_project.csh: `./bldit_project.csh intel` 
 
-3. acesse a pasta CMAQ_REPO e edite as linhas abaixo no arquivo config_cmaq.csh. (seu caminho pode variar de acordo com sua instalação)
-vi config_cmaq.csh
+3. O arquvivo **config_cmaq.csh** estará disponível na pasta CMAQ_HOME, para que você edite as linhas necessárias. 
+* Execute  o comando `vi config_cmaq.csh` ou utilize outro editor de texto.
+* Edite as linhas abaixo, que ficam logo abaixo de **case intel**.     
+  setenv CMAQ_HOME $cwd   coloque o seu diretório de instalação ==> exemplo: /export/apps/models/CMAQ/5.3.1     <br>
+<br>
+  #> I/O API, netCDF, and MPI library locations<br>
+  setenv IOAPI_MOD_DIR   ioapi_mod_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API precompiled modules    <br>
+  setenv IOAPI_INCL_DIR  iopai_inc_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API include header files   <br>
+  setenv IOAPI_LIB_DIR   ioapi_lib_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API libraries              <br>
+  setenv NETCDF_LIB_DIR  netcdf_lib_intel ==> /usr/local/deps/netcdf/intel/4.1.3/lib                  #> netCDF directory path          <br>
+  setenv NETCDF_INCL_DIR netcdf_inc_intel ==> /usr/local/deps/netcdf/intel/4.1.3/include              #> netCDF directory path          <br>
+  setenv MPI_LIB_DIR     mpi_lib_intel    ==> /opt/openmpi                                            #> MPI directory path             <br>
 
-  setenv CMAQ_HOME $cwd   coloque o seu diretório de instalação ==> exemplo: /export/apps/models/CMAQ/5.3.1 
-
-  #> I/O API, netCDF, and MPI library locations
-  setenv IOAPI_MOD_DIR   ioapi_mod_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API precompiled modules
-  setenv IOAPI_INCL_DIR  iopai_inc_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API include header files
-  setenv IOAPI_LIB_DIR   ioapi_lib_intel  ==> opt/IOAPI/3.2/Linux2_x86_64ifort #> I/O API libraries
-  setenv NETCDF_LIB_DIR  netcdf_lib_intel ==> /usr/local/deps/netcdf/intel/4.1.3/lib                  #> netCDF directory path
-  setenv NETCDF_INCL_DIR netcdf_inc_intel ==> /usr/local/deps/netcdf/intel/4.1.3/include              #> netCDF directory path
-  setenv MPI_LIB_DIR     mpi_lib_intel    ==> /opt/openmpi                                            #> MPI directory path
-
-* acrescente o seu compilador de MPI entre as aspas abaixo
-  setenv mpi_lib " "         #> No Library specification needed for mpiifort
-                            #> -lmpich for mvapich
-                            #> -lmpi for openmpi
+* acrescente o seu compilador de MPI entre as aspas abaixo da linha **#> Compiler Aliases and Flags**
+  setenv myFC mpifort # estava **mpiifort** verifique o nome do seu compilador de mpi, neste caso estava escrito errado <br>
+  setenv mpi_lib " "        #> No Library specification needed for mpiifort  <br>
+                            #> -lmpich for mvapich <br>
+                            #> -lmpi for openmpi <br>
  [...]
-        setenv myLINK_FLAG "-openmp"      ==> "-qopenmp"
+        setenv myLINK_FLAG "-openmp"     trocar para   "-qopenmp"  <br>
 
-Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o compilador, nesse caso "intel". 
+Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o compilador, nesse caso "intel".  <br>
 
 source ./config_cmaq.csh intel
 

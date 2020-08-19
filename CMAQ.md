@@ -19,17 +19,17 @@ Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também nec
 3. Descompactar os dois arquivos: 
 * cd /hd1/cluster_nqualiar <br>
 * tar -xzvf netcdf-c-4.7.4.tar.gz
-* tar -xzvf netcdf-fortran-4.5.3.tar.gz
+* tar -xzvf netcdf-fortran-4.5.2.tar.gz
 4. Acesse a pasta: netcdf-c-4.7.4/ 
-* export NFDIR=/usr/local/deps/netcdf/intel/c-4.7.4
-5. Execute o comando: `./configure --prefix=${NFDIR} --disable-netcdf-4 --disable-dap --enable-static --enable-shared`
+* export NFDIR=/usr/local/deps/netcdf/intel
+5. Execute o comando: `./configure --prefix=${NFDIR}/netcdf-c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static --enable-shared`
 6. make check install
 *
 7. Para a compilação do netcdf-fortan, é preciso que o "include" do netcdf-c esteja no /etc/profile: <br>
 `LD_LIBRARY_PATH={NFDIR}/lib:${NFDIR}/include:$LD_LIBRARY_PATH` <br>
 * Para instalação do **netcdf fortran** devem ser exportadas as _flags_ abaixo antes de realizar a configuração. Também não é necessário passar os outros parâmetros de configuração, somente o local de instalação. <br>
-7. Acesse a pasta:  netcdf-fortran-4.5.3/ 
-8. Execute o comando: `CPPFLAGS=-I${NFDIR}/include LDFLAGS=-L${NFDIR}/lib ./configure --prefix=${NFDIR}` 
+7. Acesse a pasta:  netcdf-fortran-4.5.2/ 
+8. Execute o comando: `CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2` 
 9. make check install
 `**Foram compilados no "C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "fortran" isso não é necessário.**`
 
@@ -56,10 +56,12 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
        * BASEDIR=${pwd}                   colocar     BASEDIR= seu diretorio onde quer instalar o ioapi
        * INSTALL= ${HOME}                 colocar     INSTALL= ${BASEDIR}
        * CPLMODE    =                     colocar     CPLMODE    = nocpl
-       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS= -L/usr/local/deps/netcdf/intel/c-4.7.4/lib -lnetcdff -lnetcdf  \                                                    
-                                                               -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5 \ <br>
-                                                               -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\ <br>
-                                                                -L/usr/local/deps/szip/intel/2.1.1/lib -lsz <br>
+       * NCFLIBS= -lnetcdff -lnetcdf      colocar     NCFLIBS    = -L/usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib -lnetcdff  \
+                                                                   -L/usr/local/deps/netcdf/intel/netcdf-c-4.7.4/lib -lnetcdf \
+                                                                   -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5\
+                                                                   -L/usr/local/deps/zlib/intel/1.2.11/lib -lz\
+                                                                   -L/usr/local/deps/szip/intel/2.1.1/lib -lsz
+
 
     * Segundo: no diretório ioapi é necessário editar dois arquivos: `cd ioapi/`.
        * Antes de editá-lo faça uma cópia: `cp Makeinclude.Linux2_x86_64ifort Makeinclude.Linux2_x86_64ifort-old`,pois, utilizamos o ifort.
@@ -87,8 +89,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
 
      1. Acesse a pasta Linux2_x86_64ifort: ` cd Linux2_x86_64ifort`
      2. Faça os links abaixo:
-        ln -s /usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdff* . 
-        ln -s /usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdf*  .
+        `ln -s /usr/local/deps/netcdf/intel/netcdf-c-4.7.4/lib/libnetcdf.* . `
+        `ln -s /usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib/libnetcdff.* .`
   
 * execute o comando: `make configure`
 * execute o comando: `make all`

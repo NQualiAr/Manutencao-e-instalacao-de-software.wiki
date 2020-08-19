@@ -121,16 +121,32 @@ Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    5. make -j6 install
    6. cd ..
    
-## Netcdf-4.1.3 
-Veja que o _**NetCDF**_ será instalado no diretório /usr/local/NETCDF/netcdf/intel/4.1.3,  (esse diretório é apenas uma sugestão).
-   1. git clone  https://github.com/erdc/netCDF.git netcdf-4.1.3
-      * para ter certeza da versão baixada, olhar o arquivo "README.md" dentro da pasta de instalação. 
-   2. cd netcdf-4.1.3
-   3. ./configure --/usr/local/NETCDF/netcdf/intel/4.1.3 --enable-static --disable-netcdf-4 --disable-shared --disable-dap
-   4. make -j6
-   5. make check
-   6. make -j6 install
-   7. cd ..
+## NETCDF C-4.7.4 e F-4.5.3
+OBSERVAÇÃO Para a versão do CMAQ v5.3.1 é necessária a instalação do NETCDF acima da versão 4.2.
+Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também necessita de uma instalação básica do netcdf. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais, como por exemplo e HDF-5. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF em sua versão mais atualizada serão feitos.
+
+Baixar a versão do "C": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar
+Baixar a versão do "fortran": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar
+Descompactar os dois arquivos:
+cd /hd1/cluster_nqualiar
+tar -xzvf netcdf-c-4.7.4.tar.gz
+tar -xzvf netcdf-fortran-4.5.2.tar.gz
+Acesse a pasta: netcdf-c-4.7.4/
+export NFDIR=/usr/local/deps/netcdf/intel
+Execute o comando: ./configure --prefix=${NFDIR}/netcdf-c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static --enable-shared
+make check install
+Para a compilação do netcdf-fortan, é preciso que o "include" do netcdf-c esteja no /etc/profile:
+LD_LIBRARY_PATH={NFDIR}/lib:${NFDIR}/include:$LD_LIBRARY_PATH
+Para instalação do netcdf fortran devem ser exportadas as flags abaixo antes de realizar a configuração. Também não é necessário passar os outros parâmetros de configuração, somente o local de instalação.
+Acesse a pasta: netcdf-fortran-4.5.2/
+Execute o comando: CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2
+make check install **Foram compilados no "C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "fortran" isso não é necessário.**
+Para testar se a instalação está correta digite:
+
+para o netcdf fortran: __nf-config --version__
+deve dar essa resposta: netCDF-Fortran 4.5.3
+para o netcdf C: __nc-config --version__
+deve dar essa resposta: netCDF 4.7.4
 ***
 
 # WRF - Aquisição dos arquivos de instalação:

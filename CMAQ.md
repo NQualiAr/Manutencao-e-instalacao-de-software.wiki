@@ -165,8 +165,10 @@ wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/c
         setenv myFRFLAGS "-free -O3 -xHost -qopenmp" 
         setenv myCFLAGS  "-O3 -xHost -qopenmp"   
         setenv extra_lib "-Wl,-rpath,/usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib -Wl,-rpath,/usr/local/deps/hdf5/intel/1.10.5/lib \
--L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5_hl -lhdf5 -Wl,-rpath,/usr/local/deps/szip/intel/2.1.1/lib -L/usr/local/deps/szip/intel/2.1.1/lib\
- -lsz -Wl,-rpath,/usr/local/deps/zlib/intel/1.2.11/lib -L/usr/local/deps/zlib/intel/1.2.11/lib -lz -lcurl"
+                           -L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5_hl -lhdf5 -Wl,-rpath,/usr/local/deps/szip/intel/2.1.1/lib \
+                           -L/usr/local/deps/szip/intel/2.1.1/lib -lsz -Wl,-rpath,/usr/local/deps/zlib/intel/1.2.11/lib \
+                           -L/usr/local/deps/zlib/intel/1.2.11/lib -lz -lcurl" 
+
         setenv netcdff_lib "/usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib/libnetcdff.a"
 
 ```
@@ -187,22 +189,17 @@ Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o com
     * PREP/icon    = editar o arquivo bldit_icon.csh (caso seja necessário) e execute: `./bldit_icon.csh intel`
     * PREP/bcon    = editar o arquivo bldit_bcon.csh (caso seja necessário) e execute: `./bldit_bcon.csh intel`
     * CCTM/scripts = editar o arquivo bldit_cctn.csh (caso seja necessário) e execute: `./bldit_cctm.csh intel`
-* Caso dê erro nas bibliotecas do **netcdf e netcdff** edite as seguintes linhas e coloque o caminho completo: <br>
- set LIB2 = remova "$netcdf_lib $extra_lib"  e escreva `/usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdf.a   `<br>
- set LIB3 = remova "$netcdff_lib"            e escreva `/usr/local/deps/netcdf/intel/c-4.7.4/lib/libnetcdff.a  `<br>
 
 * O pré-processador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
     * PREP/mcip    = editar o arquivo Makefile       (caso seja necessário) e execute: `make`
-
+* Edite as linhas abaixo:
 ```sh
 NETCDF = /export/apps/models/CMAQ/5.3.1/lib/x86_64/intel/netcdf
 IOAPI_ROOT = /opt/IOAPI/3.2
-
 LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64ifort -lioapi \
           -L$(NETCDF)/lib -lnetcdff -lnetcdf -Wl,--unresolved-symbols=ignore-in-object-files
 ```
-
-
+* Esta parte abaixo ainda não foi verificada
 * Exports necessários para a compilação do CMAQ <br>
 1. export extra_lib="-lpthread"<br>
 2. export compiler=ifort<br>

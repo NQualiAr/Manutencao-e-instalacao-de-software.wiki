@@ -31,7 +31,7 @@ Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também nec
 7. Acesse a pasta:  netcdf-fortran-4.5.2/ 
 8. Execute o comando: `CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2` 
 9. make check install
-`**Foram compilados no "C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "fortran" isso não é necessário.**`
+`**Foram compilados no "**C**" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "**fortran**" isso não é necessário.**`
 
 **Para testar se a instalação está correta digite:**
 * para o netcdf fortran: `__nf-config --version__` <br>

@@ -154,6 +154,22 @@ wget https://github.com/USEPA/CMAQ/tree/master/DOCS/Known_Issues/CMAQv5.3.1-i2/c
   setenv NETCDF_INCL_DIR netcdf_inc_intel ==> /usr/local/deps/netcdf/intel/4.1.3/include              #> netCDF directory path          <br>
   setenv MPI_LIB_DIR     mpi_lib_intel    ==> /opt/openmpi                                            #> MPI directory path             <br>
 
+```sh
+ #> Compiler Aliases and Flags
+        setenv myFC mpifort
+        setenv myCC icc
+        setenv myFSTD "-O3 -fno-alias -mp1 -fp-model source"
+        setenv myDBG  "-O0 -g -check bounds -check uninit -fpe0 -fno-alias -ftrapuv -traceback"
+        setenv myLINK_FLAG "-qopenmp"
+        setenv myFFLAGS "-fixed -132"
+        setenv myFRFLAGS "-free -O3 -xHost -qopenmp" 
+        setenv myCFLAGS  "-O3 -xHost -qopenmp"   
+        setenv extra_lib "-Wl,-rpath,/usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib -Wl,-rpath,/usr/local/deps/hdf5/intel/1.10.5/lib \
+-L/usr/local/deps/hdf5/intel/1.10.5/lib -lhdf5_hl -lhdf5 -Wl,-rpath,/usr/local/deps/szip/intel/2.1.1/lib -L/usr/local/deps/szip/intel/2.1.1/lib\
+ -lsz -Wl,-rpath,/usr/local/deps/zlib/intel/1.2.11/lib -L/usr/local/deps/zlib/intel/1.2.11/lib -lz -lcurl"
+        setenv netcdff_lib "/usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib/libnetcdff.a"
+
+```
 * acrescente o seu compilador de MPI entre as aspas abaixo da linha **#> Compiler Aliases and Flags**
   setenv myFC mpifort # estava **mpiifort** verifique o nome do seu compilador de mpi, neste caso estava escrito errado <br>
   setenv mpi_lib " "        #> No Library specification needed for mpiifort  <br>
@@ -178,6 +194,13 @@ Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o com
 * O pré-processador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
     * PREP/mcip    = editar o arquivo Makefile       (caso seja necessário) e execute: `make`
 
+```sh
+NETCDF = /export/apps/models/CMAQ/5.3.1/lib/x86_64/intel/netcdf
+IOAPI_ROOT = /opt/IOAPI/3.2
+
+LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64ifort -lioapi \
+          -L$(NETCDF)/lib -lnetcdff -lnetcdf -Wl,--unresolved-symbols=ignore-in-object-files
+```
 
 
 * Exports necessários para a compilação do CMAQ <br>

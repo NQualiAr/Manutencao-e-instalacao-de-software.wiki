@@ -186,7 +186,7 @@ Nesse caso a versão disponibilizada lá é a 4.0
    * após o término, verifique na pasta "main" se foram gerados os arquivos: wrf.exe, real.exe, ndown.exe e tc.exe
 
 ** em alguns casos pode ocorrer um erro na aquisição da variável JASPERLIB, mesmo com ela já configurada no "/etc/profile".
-Para resolver esse problema, é só alterar a linha 223 do arquivo /diretorio_do_WRF/arch/Configure.pl.
+Para resolver esse problema, é só alterar a linha 223 do arquivo /diretorio_do_WRF/arch/Config.pl.
 
 * Altere a variável de "FALSE" para "TRUE": `$I_really_want_to_output_grib2_from_WRF = "TRUE"`
 

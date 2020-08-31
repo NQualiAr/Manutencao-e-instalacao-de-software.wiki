@@ -14,9 +14,9 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 
 ## Compilador de fortran, C e C++
 Para instalar o compilador fortran, C e C++:
-  * obtenha o arquivo em: https://software.intel.com/en-us/parallel-studio-xe/choose-download 
+  * obtenha o arquivo em: `https://software.intel.com/en-us/parallel-studio-xe/choose-download` 
       * `lembre-se que é necessário um e-mail institucional para ter acesso a esse arquivo !!!`
-  * Descompacte o arquivo tar -xvf parallel_studio_xe_2020_cluster_edition.tgz
+  * Descompacte o arquivo executando o comando: `tar -xvf parallel_studio_xe_2020_cluster_edition.tgz`
       * instale no diretório /opt/intel, usando o comando ./install.sh e siga as instruções
 
 ## Como muitas das bibliotecas a seguir irão necessitar dessas diretrizes, execute as linhas abaixo antes de continuar a instalação:
@@ -39,7 +39,7 @@ Para instalar o _**mpich3**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**mpich3**_ será instalado no diretório /opt/mpich3/intel/3.3.2,  (esse diretório é apenas uma sugestão).
 
-  * wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz
+  * `wget http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz`
   * No diretório onde está o mpich-3.3.2.tar.gz execute a seguinte sequência de comandos:
   1. tar xzvf mpich-3.3.2.tar.gz
   2. cd mpich-3.3.2
@@ -55,7 +55,7 @@ Veja que o _**openmpi**_ será instalado no diretório /opt/openmpi/intel/4.0.4,
   * Você pode acessar a página oficial para baixar o arquivo nas versões em rpm, .bz2 e .tar.gz
   * `https://www.open-mpi.org/software/ompi/v4.0/` ou baixar o rpm na página `https://rpmfind.net/linux/rpm2html/search.php?query=openmpi`
   * **Nesse tutorial pegamos o arquivo na página oficial do openmpi e no formato .tar.gz**
-  * wget https://download.open-mpi.org/release/open-mpi/v4.0/openmpi-4.0.4.tar.gz
+  * `wget https://download.open-mpi.org/release/open-mpi/v4.0/openmpi-4.0.4.tar.gz`
   * No diretório onde está o openmpi-4.0.4.tar.gz execute a seguinte sequência de comandos:
   1. tar xzvf openmpi-4.0.4.tar.gz
   2. cd openmpi-4.0.4
@@ -72,7 +72,7 @@ Veja que o _**openmpi**_ será instalado no diretório /opt/openmpi/intel/4.0.4,
 Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/intel/1.900.1, <br> (esse diretório é apenas uma sugestão).
-   * wget http://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/jasper-1.900.1.tar.gz
+   * `wget http://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/jasper-1.900.1.tar.gz`
    * No diretório onde está o jasper-1.900.1.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf jasper-1.900.1.tar.gz
    2. cd jasper-1.900.1
@@ -85,7 +85,7 @@ Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/i
 Para instalar o _**libpng**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/intel/1.6.37,  (esse diretório é apenas uma sugestão).
-   * wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz/download
+   * `wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz/download`
    * No diretório onde está o libpng-1.6.37.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf libpng-1.6.37.tar.gz
    2. cd libpng-1.6.37
@@ -98,7 +98,7 @@ Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/i
 Para instalar o _**zlib**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel/1.2.11,  (esse diretório é apenas uma sugestão).
-   * wget https://www.zlib.net/fossils/zlib-1.2.11.tar.gz
+   * `wget https://www.zlib.net/fossils/zlib-1.2.11.tar.gz`
    * No diretório onde está o zlib-1.2.11.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf zlib-1.2.11.tar.gz
    2. cd zlib-1.2.11
@@ -112,7 +112,7 @@ Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
 Para instalar o _**HDF5**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel/1.2.11,  (esse diretório é apenas uma sugestão).
-   * wget  https://support.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.10.5.tar.gz
+   *` wget  https://support.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.10.5.tar.gz`
    * No diretório onde está o hdf5-1.10.5.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf hdf5-1.10.5.tar.gz
    2. cd hdf5-1.10.5
@@ -126,8 +126,8 @@ Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
 * OBSERVAÇÃO Para a versão do CMAQ v5.3.1 é necessária a instalação do NETCDF acima da versão 4.2.<br>
 Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também necessita de uma instalação básica do netcdf. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais, como por exemplo e HDF-5. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF em sua versão mais atualizada serão feitos.<br>
 
-1. Baixar a versão do "C": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar <br>
-2. Baixar a versão do "fortran": wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar <br>
+1. Baixar a versão do "C": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar` <br>
+2. Baixar a versão do "fortran": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar` <br>
 3. Descompactar os dois arquivos:  <br>
 > cd /hd1/cluster_nqualiar        <br>
 > tar -xzvf netcdf-c-4.7.4.tar.gz <br>
@@ -135,25 +135,25 @@ Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também nec
 
 4. Acesse a pasta: netcdf-c-4.7.4/        <br>
 5. execute o comando ou ponha esta linha no "/etc/profile" 
-> export NFDIR=/usr/local/deps/netcdf/intel   <br>
+> `export NFDIR=/usr/local/deps/netcdf/intel `  <br>
 
-6. Execute o comando: ./configure --prefix=${NFDIR}/netcdf-c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static --enable-shared <br>
+6. Execute o comando: `./configure --prefix=${NFDIR}/netcdf-c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static --enable-shared` <br>
 > make check install <br>
 
-7. Para a compilação do netcdf-fortan, é preciso que o "include" do netcdf-c esteja no /etc/profile:  <br>
-> LD_LIBRARY_PATH={NFDIR}/lib:${NFDIR}/include:$LD_LIBRARY_PATH   <br>
+7. Para a compilação do netcdf-fortan, é preciso que o "**include**" do **netcdf-c** esteja no /etc/profile:  <br>
+>  `LD_LIBRARY_PATH={NFDIR}/lib:${NFDIR}/include:$LD_LIBRARY_PATH`   <br>
 
-8. Para instalação do netcdf fortran devem ser exportadas as flags abaixo antes de realizar a configuração. Também não é necessário passar os outros parâmetros de configuração, somente o local de instalação. <br>
+8. Para instalação do **netcdf-fortran** devem ser exportadas as flags abaixo antes de realizar a configuração. Também não é necessário passar os outros parâmetros de configuração, somente o local de instalação. <br>
 
 9. Acesse a pasta: netcdf-fortran-4.5.2/ <br>
-> Execute o comando: CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2 <br>
-> make check install **Foram compilados no "C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "fortran" isso não é necessário.** <br>
-* Para testar se a instalação está correta digite: <br>
+> Execute o comando: `CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2` <br>
+> make check install **Foram compilados no "netcdf-C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "netcdf-fortran" isso não é necessário.** <br>
+* Para verificar se o sistema está reconhecendo as bibliotecas do netcdf, digite os comandos abaixo: <br>
 
-* para o netcdf fortran: __nf-config --version <br>
-> deve dar essa resposta: netCDF-Fortran 4.5.3 <br>
-* para o netcdf C: __nc-config --version <br> 
-> deve dar essa resposta: netCDF 4.7.4  <br>
+* para o netcdf fortran: `nf-config --version` <br>
+> deve dar essa resposta: **netCDF-Fortran 4.5.3** <br>
+* para o netcdf C: `nc-config --version` <br> 
+> deve dar essa resposta: **netCDF 4.7.4**  <br>
 
 
 ## WRF - Aquisição dos arquivos de instalação:

@@ -91,7 +91,8 @@ Veja que o _**ioapi-3.2**_ será instalado no diretório /export/apps/models/IOA
      2. Faça os links abaixo:
         `ln -s /usr/local/deps/netcdf/intel/netcdf-c-4.7.4/lib/libnetcdf.* . `
         `ln -s /usr/local/deps/netcdf/intel/netcdf-fortran-4.5.2/lib/libnetcdff.* .`
-  
+
+* exportar a variavel BIN: `export BIN=Linux2_x86_64ifort`
 * execute o comando: `make configure`
 * execute o comando: `make all`
 * copie os arquivos do diretório: ioapi/fixed_src para o /Linux2_x86_64ifort

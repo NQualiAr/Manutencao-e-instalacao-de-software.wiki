@@ -135,9 +135,9 @@ Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também nec
 
 4. Acesse a pasta: netcdf-c-4.7.4/        <br>
 5. execute o comando ou ponha esta linha no "/etc/profile" 
-> `export NFDIR=/usr/local/deps/netcdf/intel `  <br>
+> `export NFDIR=/usr/local/deps/netcdf4/intel `  <br>
 
-6. Execute o comando: `./configure --prefix=${NFDIR}/netcdf-c-4.7.4 --disable-netcdf-4 --disable-dap --enable-static --enable-shared` <br>
+6. Execute o comando: `./configure --prefix=${NFDIR} --disable-netcdf-4 --disable-dap --enable-static --enable-shared` <br>
 > make check install <br>
 
 7. Para a compilação do netcdf-fortan, é preciso que o "**include**" do **netcdf-c** esteja no /etc/profile:  <br>
@@ -146,7 +146,7 @@ Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também nec
 8. Para instalação do **netcdf-fortran** devem ser exportadas as flags abaixo antes de realizar a configuração. Também não é necessário passar os outros parâmetros de configuração, somente o local de instalação. <br>
 
 9. Acesse a pasta: netcdf-fortran-4.5.2/ <br>
-> Execute o comando: `CPPFLAGS=-I${NFDIR}/netcdf-c-4.7.4/include LDFLAGS=-L${NFDIR}/netcdf-c-4.7.4/lib ./configure --prefix=${NFDIR}/netcdf-fortran-4.5.2` <br>
+> Execute o comando: `CPPFLAGS=-I${NFDIR}/include LDFLAGS=-L${NFDIR}/lib ./configure --prefix=${NFDIR}` <br>
 > make check install **Foram compilados no "netcdf-C" as bibliotecas estáticas e dinâmicas (--enable-static --enable-shared) e no "netcdf-fortran" isso não é necessário.** <br>
 * Para verificar se o sistema está reconhecendo as bibliotecas do netcdf, digite os comandos abaixo: <br>
 

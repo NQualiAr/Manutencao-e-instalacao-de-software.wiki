@@ -63,10 +63,7 @@ Veja que o _**openmpi**_ será instalado no diretório /opt/openmpi/intel/4.0.4,
   4. make -j6  (j6 ===> o 6 indica o número de processadores que serão utilizados na compilação, depende de cada máquina)
   5. make check
   6. make -j6 install
-  7. Acrescentar a linha abaixo, no final do arquivo `/etc/ld.so.conf`<br>
-      `/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin`
-  8. Atualizar as bibliotecas digitando no terminal: "ldconfig"
-  8. cd ..
+  7. cd ..
 
 ## jasper-1.900.1
 Para instalar o _**Jasper**_, baixe o arquivo utilizando o link abaixo.

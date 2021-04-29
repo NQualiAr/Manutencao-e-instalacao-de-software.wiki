@@ -105,13 +105,14 @@ instalação foi concluída com êxito!
 
 
 
-## SMOKE-V4.7
+## SMOKE-V4.7 ou superior
 
 Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/M3HOME/SMOKE/4.7,  (esse diretório é apenas uma sugestão).<br>
 
 Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.<br>
 1. **SMOKE**
 * git clone https://github.com/CEMPD/SMOKE.git  /export/apps/models/SMOKE/4.7 <br>
+   Nesse comando será feito o download sempre da última versão lançada, verifique a versão antes de continuar a instalação
 
 2. **Programas adicionais para resolver problemas conhecidos na instalação e funcionamento do SMOKE - Bug fixes **
 Podem ser encontrados na página `https://github.com/CEMPD/SMOKE/releases/`<br>

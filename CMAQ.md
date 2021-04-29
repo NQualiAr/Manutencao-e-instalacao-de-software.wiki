@@ -107,6 +107,10 @@ instalação foi concluída com êxito!
 
 ## SMOKE-V4.7 ou superior
 
+Preste atenção neste detalhe que está escrito na página oficial do `https://www.cmascenter.org/download/software/smoke/smoke_4-7.cfm?DB=TRUE`
+
+" ... NOTE: SMOKE will only work with variants of the UNIX C-shell (tcsh or csh). The scripts do not work with other shells such as bash..."
+
 Veja que o _**SMOKE4.7**_ será instalado no diretório /export/apps/models/M3HOME/SMOKE/4.7,  (esse diretório é apenas uma sugestão).<br>
 
 Para instalar o _**SMOKE4.7**_, baixe o arquivo utilizando os links abaixo.<br>

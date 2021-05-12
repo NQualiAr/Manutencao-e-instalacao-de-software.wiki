@@ -3,8 +3,7 @@ Para realizar a instalação do modelo meteorológico WRF, é necessário que al
 * mpich ou openmpi
 * Jasper
 * libpng
-* zlib
-* HDF5 
+* zlib 
 * NetCDF
 
 ***
@@ -104,20 +103,6 @@ Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    5. make -j6 install
    6. cd ..
 
-### O _**HDF5**_ é uma bibliotecas complementar e pode ser utilizado por outros modelos. Fica a sugestão de realizar sua instalação antes do NetCdf.
-
-Para instalar o _**HDF5**_, baixe o arquivo utilizando o link abaixo.
-
-Veja que o _**HDF5**_ será instalado no diretório /usr/local/NETCDF/zlib/intel/1.2.11,  (esse diretório é apenas uma sugestão).
-   *` wget  https://support.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.10.5.tar.gz`
-   * No diretório onde está o hdf5-1.10.5.tar.gz execute a seguinte sequência de comandos:
-   1. tar xzvf hdf5-1.10.5.tar.gz
-   2. cd hdf5-1.10.5
-   3. ./configure --prefix=/usr/local/NETCDF/hdf5/intel/1.10.5 --with-zlib=/usr/local/NETCDF/zlib/intel/1.2.11 --enable-unsupported --enable-static --enable-threadsafe --enable-fortran --enable-cxx
-   4. make -j6
-   5. make -j6 install
-   6. cd ..
-   
 ## NETCDF C-4.7.4 e F-4.5.3
 
 * OBSERVAÇÃO Para a versão do CMAQ v5.3.1 é necessária a instalação do NETCDF acima da versão 4.2.<br>

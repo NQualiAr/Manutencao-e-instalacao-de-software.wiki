@@ -2,8 +2,8 @@
 Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
 * mpich ou openmpi (não é necessária a instalação, desde que seu sistema operacional já os tenha)
 * Jasper
-* libpng
-* zlib 
+* zlib
+* libpng 
 * NetCDF
 
 ***
@@ -77,19 +77,6 @@ Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/i
    5. make -j6 install
    6. cd ..
 
-## libpng-1.2.50 ou superior
-Para instalar o _**libpng**_, baixe o arquivo utilizando o link abaixo.
-
-Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/intel/1.6.37,  (esse diretório é apenas uma sugestão).
-   * `wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz`
-   * No diretório onde está o libpng-1.6.37.tar.gz execute a seguinte sequência de comandos:
-   1. tar xzvf libpng-1.6.37.tar.gz
-   2. cd libpng-1.6.37
-   3. ./configure --prefix=/usr/local/NETCDF/libpng/intel/1.6.37
-   4. make -j6
-   5. make -j6 install
-   6. cd ..
-
 ## zlib-1.2.7 ou superior
 Para instalar o _**zlib**_, baixe o arquivo utilizando o link abaixo.
 
@@ -99,6 +86,19 @@ Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
    1. tar xzvf zlib-1.2.11.tar.gz
    2. cd zlib-1.2.11
    3. ./configure --prefix=/usr/local/NETCDF/zlib/intel/1.2.11
+   4. make -j6
+   5. make -j6 install
+   6. cd ..
+
+## libpng-1.2.50 ou superior
+Para instalar o _**libpng**_, baixe o arquivo utilizando o link abaixo.
+
+Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/intel/1.6.37,  (esse diretório é apenas uma sugestão).
+   * `wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz`
+   * No diretório onde está o libpng-1.6.37.tar.gz execute a seguinte sequência de comandos:
+   1. tar xzvf libpng-1.6.37.tar.gz
+   2. cd libpng-1.6.37
+   3. ./configure --prefix=/usr/local/NETCDF/libpng/intel/1.6.37
    4. make -j6
    5. make -j6 install
    6. cd ..

@@ -1,6 +1,6 @@
 # Pré-requisitos:
 Para realizar a instalação do modelo meteorológico WRF, é necessário que alguns programas já estejam instalados.
-* mpich ou openmpi
+* mpich ou openmpi (não é necessária a instalação, desde que seu sistema operacional já os tenha)
 * Jasper
 * libpng
 * zlib 

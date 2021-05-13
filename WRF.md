@@ -81,7 +81,7 @@ Veja que o _**Jasper**_ será instalado no diretório /usr/local/NETCDF/jasper/i
 Para instalar o _**libpng**_, baixe o arquivo utilizando o link abaixo.
 
 Veja que o _**libpng**_ será instalado no diretório /usr/local/NETCDF/libpng/intel/1.6.37,  (esse diretório é apenas uma sugestão).
-   * `wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz/download`
+   * `wget http://sourceforge.net/projects/libpng/files/libpng16/1.6.37/libpng-1.6.37.tar.gz`
    * No diretório onde está o libpng-1.6.37.tar.gz execute a seguinte sequência de comandos:
    1. tar xzvf libpng-1.6.37.tar.gz
    2. cd libpng-1.6.37
@@ -108,8 +108,8 @@ Veja que o _**zlib**_ será instalado no diretório /usr/local/NETCDF/zlib/intel
 * OBSERVAÇÃO Para a versão do CMAQ v5.3.1 é necessária a instalação do NETCDF acima da versão 4.2.<br>
 Esta versão possui os módulos de "C" e "fortran" separados. O CMAQ também necessita de uma instalação básica do netcdf. Sendo assim, decidimos manter as duas versões, pois o WRF necessita da instalação de bibliotecas adicionais, como por exemplo e HDF-5. Contudo, testes para verificar o funcionamento do WRF com a instalação básica do NETCDF em sua versão mais atualizada serão feitos.<br>
 
-1. Baixar a versão do "C": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz /hd1/cluster_nqualiar` <br>
-2. Baixar a versão do "fortran": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz /hd1/cluster_nqualiar` <br>
+1. Baixar a versão do "C": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-c-4.7.4.tar.gz ` <br>
+2. Baixar a versão do "fortran": `wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-fortran-4.5.3.tar.gz ` <br>
 3. Descompactar os dois arquivos:  <br>
 > cd /hd1/cluster_nqualiar        <br>
 > tar -xzvf netcdf-c-4.7.4.tar.gz <br>

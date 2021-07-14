@@ -191,17 +191,17 @@ Salve, saia do arquivo e execute o comando abaixo não esqueça de indicar o com
 ./config_cmaq.csh intel
 
 * Dependendo do shellscript que você está utilizando, os comandos não irão funcionar. Eles são programados para serem executados em **c-shel**. Então execute o comando `csh` no seu prompt de comandos e execute o comando `./config_cmaq.csh intel` novamente
-4. Acesse as pasta PREP/icon, PREP/bcon e PREP/mcip para compilar os arquivos executáveis.
+4. Acesse as pasta PREP/icon, PREP/bcon, CCTM/scripts e PREP/mcip/src para compilar os arquivos executáveis.
     * PREP/icon    = editar o arquivo bldit_icon.csh (caso seja necessário) e execute: `./bldit_icon.csh intel`
     * PREP/bcon    = editar o arquivo bldit_bcon.csh (caso seja necessário) e execute: `./bldit_bcon.csh intel`
     * CCTM/scripts = editar o arquivo bldit_cctn.csh (caso seja necessário) e execute: `./bldit_cctm.csh intel`
 
 * O pré-processador MCIP agora vem acoplado ao CMAQ. Sendo assim, você deve acessar a pasta     
-    * PREP/mcip    = editar o arquivo Makefile       (caso seja necessário) e execute: `make`
+    * PREP/mcip    = editar o arquivo Makefile       
 * Edite as linhas abaixo:
-```sh
-NETCDF = /export/apps/models/CMAQ/5.3.1/lib/x86_64/intel/netcdf
-IOAPI_ROOT = /opt/IOAPI/3.2
+```
+NETCDF = /share/apps/utils/netcdf-4
+IOAPI_ROOT = /share/apps/utils/ioapi-3.2
 LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64ifort -lioapi \
           -L$(NETCDF)/lib -lnetcdff -lnetcdf -Wl,--unresolved-symbols=ignore-in-object-files
 ```
